@@ -580,8 +580,8 @@ main {
 
 .export-controls {
   display: grid;
-  grid-template-columns: minmax(200px, 1fr) auto auto auto;
-  gap: 18px;
+  grid-template-columns: minmax(150px, 1fr) auto auto auto auto;
+  gap: 14px;
   align-items: end;
 }
 
@@ -926,7 +926,7 @@ main {
   }
 }
 
-@media (max-width: 1040px) {
+@media (max-width: 1180px) {
   .export-controls {
     grid-template-columns: 1fr;
     align-items: stretch;
@@ -937,16 +937,15 @@ main {
   }
 }
 
-/* Tablet dan ponsel lanskap: panel ekspor dua kolom, bukan satu kolom memanjang. */
-@media (min-width: 601px) and (max-width: 1040px) {
+/* Tablet dan layar menengah: panel ekspor dua kolom, bukan satu kolom memanjang. */
+@media (min-width: 601px) and (max-width: 1180px) {
   .export-controls {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
     align-items: end;
   }
 
-  .export-controls > .field:first-child,
-  .export .btn-primary {
+  .export-controls > .field:first-child {
     grid-column: 1 / -1;
   }
 }

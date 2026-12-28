@@ -9,7 +9,7 @@ import {
   setCrop,
 } from './state.js';
 import { decodeImage, renderPage } from './image.js';
-import { exportPdf, THIN_MARGIN } from './pdf.js';
+import { exportPdf, MARGIN_PT } from './pdf.js';
 import { openCropDialog } from './crop.js';
 
 const $ = (id) => document.getElementById(id);
@@ -27,9 +27,10 @@ const els = {
   progress: $('progress'),
 };
 const colorInputs = [...document.querySelectorAll('input[name="color-mode"]')];
-const pageInputs = [...document.querySelectorAll('input[name="page-mode"]')];
+const sizeInputs = [...document.querySelectorAll('input[name="size-mode"]')];
+const marginInputs = [...document.querySelectorAll('input[name="margin-mode"]')];
 
-const state = { pages: [], bw: false, margin: false, busy: false, importing: false };
+const state = { pages: [], bw: false, size: 'photo', margin: false, busy: false, importing: false };
 const thumbs = new Map(); // id -> { key, url }
 let nextId = 1;
 let filenameTouched = false;
@@ -243,14 +244,15 @@ function setBusy(busy) {
   els.exportBtn.disabled = busy;
   els.clearAll.disabled = busy;
   els.filename.disabled = busy;
-  for (const input of [...colorInputs, ...pageInputs]) input.disabled = busy;
+  for (const input of [...colorInputs, ...sizeInputs, ...marginInputs]) input.disabled = busy;
 }
 
 async function handleExport() {
   if (state.busy || !state.pages.length) return;
   const pages = state.pages;
   const bw = state.bw;
-  const margin = state.margin ? THIN_MARGIN : 0;
+  const margin = state.margin ? MARGIN_PT : 0;
+  const pageSize = state.size;
   const filename = pdfFilename(els.filename.value, new Date());
   setBusy(true);
   els.exportBtn.textContent = 'Menyiapkan…';
@@ -260,6 +262,7 @@ async function handleExport() {
     const bytes = await exportPdf(pages, {
       bw,
       margin,
+      pageSize,
       onProgress: (i, n) => {
         els.progress.textContent = `Memproses halaman ${i} dari ${n}…`;
       },
@@ -415,7 +418,12 @@ for (const input of colorInputs) {
     state.bw = input.value === 'bw';
   });
 }
-for (const input of pageInputs) {
+for (const input of sizeInputs) {
+  input.addEventListener('change', () => {
+    state.size = input.value === 'a4' ? 'a4' : 'photo';
+  });
+}
+for (const input of marginInputs) {
   input.addEventListener('change', () => {
     state.margin = input.value === 'margin';
   });

@@ -60,7 +60,7 @@
       <section id="export-panel" class="export" hidden aria-labelledby="export-title">
         <div class="export-head">
           <h2 id="export-title">Jadikan satu file</h2>
-          <p>Semua halaman digabung berurutan, seukuran fotonya. Pilih penuh atau margin tipis 4 mm.</p>
+          <p>Semua halaman digabung berurutan. Halaman bisa seukuran foto atau A4, dengan atau tanpa margin 12 mm.</p>
         </div>
         <div class="export-controls">
           <label class="field">
@@ -78,10 +78,17 @@
             </div>
           </fieldset>
           <fieldset class="field">
-            <legend class="field-label">Halaman</legend>
+            <legend class="field-label">Ukuran kertas</legend>
             <div class="segmented">
-              <label><input type="radio" name="page-mode" value="full" checked /><span>Penuh</span></label>
-              <label><input type="radio" name="page-mode" value="margin" /><span>Margin tipis</span></label>
+              <label><input type="radio" name="size-mode" value="photo" checked /><span>Ikuti foto</span></label>
+              <label><input type="radio" name="size-mode" value="a4" /><span>A4</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend class="field-label">Margin</legend>
+            <div class="segmented">
+              <label><input type="radio" name="margin-mode" value="none" checked /><span>Tanpa</span></label>
+              <label><input type="radio" name="margin-mode" value="margin" /><span>12 mm</span></label>
             </div>
           </fieldset>
           <button id="export-btn" class="btn-primary" type="button">Jadikan PDF</button>

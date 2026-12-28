@@ -13,12 +13,12 @@ Butuh Node.js 22.x.
 
 1. Di HP, ketuk kotak unggah untuk memilih foto dari galeri. Di komputer, tarik foto ke kotak atau klik untuk memilih file (JPG, PNG, atau WebP; bisa banyak sekaligus).
 2. Atur tiap halaman: putar, potong, geser urutan (seret kartu di komputer, atau tombol **Geser kiri/kanan**), hapus.
-3. Tulis nama file (akhiran `.pdf` ditambahkan otomatis), pilih **Warna asli** atau **Hitam-putih**, dan halaman **Penuh** atau **Margin tipis**.
+3. Tulis nama file (akhiran `.pdf` ditambahkan otomatis), pilih **Warna asli** atau **Hitam-putih**, ukuran kertas **Ikuti foto** atau **A4**, dan **Margin** tanpa atau 12 mm.
 4. Tekan **Jadikan PDF**. File langsung diunduh; halaman yang terpotong disimpan ulang sebagai JPEG kualitas 0,9.
 
 ## Yang perlu diketahui
 
-- Tiap halaman PDF seukuran fotonya. Di panel ekspor pilih **Penuh** (tanpa margin) atau **Margin tipis** (4 mm di tiap sisi).
+- Ukuran halaman bisa **Ikuti foto** (halaman seukuran fotonya, 1 px = 1 pt) atau **A4** (foto dimuat utuh dan ditengahkan; orientasi A4 mengikuti foto). Margin 12 mm di tiap sisi bisa dipilih untuk keduanya.
 - Rotasi EXIF dari kamera HP dihormati, jadi foto potret tidak tampil miring.
 - Semua proses terjadi di memori browser. Menutup atau memuat ulang tab menghapus daftar halaman.
 - Foto yang tidak bisa dibaca browser (misalnya HEIC atau file rusak) ditolak dengan pesan; file lain tetap diproses.
