@@ -25,22 +25,6 @@ Butuh Node.js 22.x.
 - Kualitas ekspor: foto JPEG yang tidak dipotong, tidak diputar, dan tetap berwarna ditanam apa adanya (resolusi penuh, tanpa kompresi ulang), hanya metadata GPS/kamera yang dibuang. Halaman yang diolah (potong, putar, EXIF miring, PNG/WebP, hitam-putih) ditulis ulang pada kualitas 0,95 dengan sisi terpanjang maksimal 4096 px.
 - Ukuran kecil di PDF A4 bisa karena foto aslinya memang beresolusi rendah (misalnya hasil kompresi chat); resolusi tidak bisa ditambah oleh aplikasi.
 
-## Hosting di Vercel lewat GitHub
-
-Aplikasi ini hanya file statis, jadi bisa di-host gratis di Vercel dan dibuka dari HP. Foto tetap diproses di browser pengunjung dan tidak dikirim ke Vercel.
-
-1. Buat repositori baru di github.com (misalnya `scan-ke-pdf`), Private atau Public sama-sama bisa.
-2. Dorong folder ini ke repositori tersebut:
-
-   ```powershell
-   git remote add origin https://github.com/<username>/scan-ke-pdf.git
-   git push -u origin main
-   ```
-
-3. Buka `vercel.com/new`, masuk, lalu **Import** repositori tadi.
-4. Biarkan pengaturan terdeteksi otomatis (Framework Vite, Build Command `npm run build`, Output Directory `dist`), lalu klik **Deploy**. Versi Node mengikuti `package.json` (22.x).
-5. Setiap `git push` ke `main` berikutnya otomatis di-deploy ulang. Buka URL `https://<nama-proyek>.vercel.app` di HP, lalu bisa ditambahkan ke layar utama.
-
 ## Perintah
 
 | Perintah | Kegunaan |
