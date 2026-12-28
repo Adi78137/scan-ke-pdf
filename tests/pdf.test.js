@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { PDFDocument } from 'pdf-lib';
-import { A4_PORTRAIT, buildPdf, MARGIN_PT, placeImage } from '../src/pdf.js';
+import { A4_PORTRAIT, buildPdf, MARGIN_PT, placeImage, placeJpegLayout } from '../src/pdf.js';
 
 // JPEG putih 1x1 piksel untuk uji pembuatan PDF di Node.
 const TINY_JPEG_BASE64 =
@@ -54,6 +54,53 @@ describe('placeImage', () => {
   });
 });
 
+describe('placeJpegLayout', () => {
+  it('matches placeImage for a normal unrotated, uncropped JPEG', () => {
+    for (const opts of [{}, { margin: MARGIN_PT }, { pageSize: 'a4' }, { pageSize: 'a4', margin: MARGIN_PT }]) {
+      const box = placeImage(900, 1200, opts);
+      const plan = placeJpegLayout(900, 1200, { orientation: 1, ...opts });
+      expect(plan.pageW).toBeCloseTo(box.pageW, 9);
+      expect(plan.pageH).toBeCloseTo(box.pageH, 9);
+      expect(plan.x).toBeCloseTo(box.x, 9);
+      expect(plan.y).toBeCloseTo(box.y, 9);
+      expect(plan.width).toBeCloseTo(box.w, 9);
+      expect(plan.height).toBeCloseTo(box.h, 9);
+      expect(plan.rotate).toBe(0);
+    }
+  });
+
+  it('turns EXIF orientation 6 into a 270 degree clockwise PDF rotation on a portrait page', () => {
+    // Foto 400x300 dengan EXIF 6 tampil tegak sebagai 300x400.
+    expect(placeJpegLayout(400, 300, { orientation: 6 })).toEqual({
+      pageW: 300,
+      pageH: 400,
+      x: 0,
+      y: 400,
+      width: 400,
+      height: 300,
+      rotate: 270,
+      clip: { x: 0, y: 0, w: 300, h: 400 },
+    });
+  });
+
+  it('combines EXIF orientation, a user rotation, and a crop', () => {
+    // EXIF 6 (300x400 tegak) dipotong setengah atas lalu diputar 90 derajat searah jarum jam.
+    const plan = placeJpegLayout(400, 300, { orientation: 6, rotation: 90, crop: { x: 0, y: 0, w: 1, h: 0.5 } });
+    expect(plan.pageW).toBe(200);
+    expect(plan.pageH).toBe(300);
+    expect(plan.rotate).toBe(180);
+    expect(plan.width).toBeCloseTo(400, 6);
+    expect(plan.height).toBeCloseTo(300, 6);
+    expect(plan.x).toBeCloseTo(200, 6);
+    expect(plan.y).toBeCloseTo(300, 6);
+  });
+
+  it('returns null for mirrored EXIF orientations', () => {
+    expect(placeJpegLayout(10, 10, { orientation: 2 })).toBeNull();
+    expect(placeJpegLayout(10, 10, { orientation: 5 })).toBeNull();
+  });
+});
+
 describe('buildPdf', () => {
   it('creates one page per image with the title set', async () => {
     const bytes = await buildPdf([tinyJpegBlob(), tinyJpegBlob(), tinyJpegBlob()], { title: 'Arsip surat' });
@@ -81,6 +128,14 @@ describe('buildPdf', () => {
     const { width, height } = doc.getPage(0).getSize();
     expect(width).toBeCloseTo(A4_W, 2);
     expect(height).toBeCloseTo(A4_H, 2);
+  });
+
+  it('embeds a lossless descriptor without recompressing the JPEG bytes', async () => {
+    const jpeg = Buffer.from(TINY_JPEG_BASE64, 'base64');
+    const bytes = await buildPdf([{ jpeg: new Uint8Array(jpeg), orientation: 1, crop: null, rotation: 0 }]);
+    const doc = await PDFDocument.load(bytes);
+    expect(doc.getPageCount()).toBe(1);
+    expect(Buffer.from(bytes).includes(jpeg)).toBe(true);
   });
 
   it('rejects input that is not a JPEG', async () => {
