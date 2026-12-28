@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { sourceRect, rotatedSize, fitScale } from '../src/image.js';
+import { cleanJpeg, sourceRect, rotatedSize, fitScale } from '../src/image.js';
 
 describe('sourceRect', () => {
   it('uses the whole image when there is no crop', () => {
@@ -37,5 +37,65 @@ describe('fitScale', () => {
     expect(fitScale(3000, 6000, 3000)).toBe(0.5);
     expect(fitScale(1000, 1000, 3000)).toBe(1);
     expect(fitScale(5000, 4000, null)).toBe(1);
+  });
+});
+
+// Susun JPEG minimal: SOI, APP0, [APP1 Exif], SOS + data, EOI.
+function fakeJpeg(orientation, littleEndian = true) {
+  const parts = [new Uint8Array([0xff, 0xd8])];
+  parts.push(new Uint8Array([0xff, 0xe0, 0x00, 0x04, 0x4a, 0x46])); // APP0 "JF"
+  if (orientation) {
+    const payload = new Uint8Array(32);
+    payload.set([0x45, 0x78, 0x69, 0x66, 0, 0], 0); // "Exif\0\0"
+    const view = new DataView(payload.buffer);
+    payload[6] = littleEndian ? 0x49 : 0x4d;
+    payload[7] = payload[6];
+    view.setUint16(8, 42, littleEndian);
+    view.setUint32(10, 8, littleEndian);
+    view.setUint16(14, 1, littleEndian);
+    view.setUint16(16, 0x0112, littleEndian);
+    view.setUint16(18, 3, littleEndian);
+    view.setUint32(20, 1, littleEndian);
+    view.setUint16(24, orientation, littleEndian);
+    const seg = new Uint8Array(4 + payload.length);
+    seg.set([0xff, 0xe1, 0, 2 + payload.length], 0);
+    seg.set(payload, 4);
+    parts.push(seg);
+  }
+  parts.push(new Uint8Array([0xff, 0xda, 0x00, 0x03, 0x7b, 0x7b, 0x7b, 0xff, 0xd9]));
+  const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+  let at = 0;
+  for (const p of parts) {
+    out.set(p, at);
+    at += p.length;
+  }
+  return out;
+}
+
+describe('cleanJpeg', () => {
+  it('reads orientation 1 when there is no EXIF and keeps the scan data', () => {
+    const res = cleanJpeg(fakeJpeg(0));
+    expect(res.orientation).toBe(1);
+    expect(Array.from(res.bytes)).toEqual(Array.from(fakeJpeg(0)));
+  });
+
+  it('reads EXIF orientation 6 in both byte orders and strips the APP1 segment', () => {
+    for (const littleEndian of [true, false]) {
+      const res = cleanJpeg(fakeJpeg(6, littleEndian));
+      expect(res.orientation).toBe(6);
+      expect(Array.from(res.bytes)).toEqual(Array.from(fakeJpeg(0)));
+      expect(res.bytes.length).toBeLessThan(fakeJpeg(6, littleEndian).length);
+    }
+  });
+
+  it('keeps a normal orientation from EXIF', () => {
+    expect(cleanJpeg(fakeJpeg(1)).orientation).toBe(1);
+  });
+
+  it('returns null for non-JPEG or truncated files', () => {
+    expect(cleanJpeg(new Uint8Array([0x89, 0x50, 0x4e, 0x47]))).toBeNull();
+    const full = fakeJpeg(6);
+    expect(cleanJpeg(full.subarray(0, 30))).toBeNull();
+    expect(cleanJpeg(new Uint8Array([0xff, 0xd8, 0xff]))).toBeNull();
   });
 });

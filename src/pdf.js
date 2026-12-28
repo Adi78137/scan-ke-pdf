@@ -1,5 +1,6 @@
 import { PDFDocument } from 'pdf-lib';
-import { renderPage } from './image.js';
+import { cleanJpeg, renderPage } from './image.js';
+import { normalizeRotation } from './state.js';
 
 const mm = (v) => (v * 72) / 25.4;
 
@@ -39,11 +40,21 @@ export async function buildPdf(jpegBlobs, { title = 'Scan', margin = 0, pageSize
   return doc.save();
 }
 
+// Foto JPEG yang tidak dipotong, diputar, atau diubah ke hitam-putih disalin apa adanya
+// (resolusi penuh, tanpa kompresi ulang); metadata GPS/kamera dibuang.
+async function jpegIfUntouched(page, bw) {
+  if (bw || page.crop || normalizeRotation(page.rotation) !== 0) return null;
+  const bytes = new Uint8Array(await page.file.arrayBuffer());
+  const clean = cleanJpeg(bytes);
+  return clean && clean.orientation === 1 ? new Blob([clean.bytes], { type: 'image/jpeg' }) : null;
+}
+
 export async function exportPdf(pages, { bw = false, margin = 0, pageSize = 'photo', onProgress } = {}) {
   const blobs = [];
   for (let i = 0; i < pages.length; i += 1) {
     onProgress?.(i + 1, pages.length);
-    blobs.push(await renderPage(pages[i], { bw, maxDim: 3000, quality: 0.9 }));
+    const original = await jpegIfUntouched(pages[i], bw);
+    blobs.push(original ?? (await renderPage(pages[i], { bw, maxDim: 4096, quality: 0.95 })));
   }
   return buildPdf(blobs, { margin, pageSize });
 }

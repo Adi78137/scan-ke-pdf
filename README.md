@@ -14,7 +14,7 @@ Butuh Node.js 22.x.
 1. Di HP, ketuk kotak unggah untuk memilih foto dari galeri. Di komputer, tarik foto ke kotak atau klik untuk memilih file (JPG, PNG, atau WebP; bisa banyak sekaligus).
 2. Atur tiap halaman: putar, potong, geser urutan (seret kartu di komputer, atau tombol **Geser kiri/kanan**), hapus.
 3. Tulis nama file (akhiran `.pdf` ditambahkan otomatis), pilih **Warna asli** atau **Hitam-putih**, ukuran kertas **Ikuti foto** atau **A4**, dan **Margin** tanpa atau 12 mm.
-4. Tekan **Jadikan PDF**. File langsung diunduh; halaman yang terpotong disimpan ulang sebagai JPEG kualitas 0,9.
+4. Tekan **Jadikan PDF**. File langsung diunduh. Foto JPEG yang tidak diubah disalin utuh ke PDF; halaman yang dipotong, diputar, atau diubah ke hitam-putih disimpan ulang sebagai JPEG kualitas 0,95.
 
 ## Yang perlu diketahui
 
@@ -22,7 +22,8 @@ Butuh Node.js 22.x.
 - Rotasi EXIF dari kamera HP dihormati, jadi foto potret tidak tampil miring.
 - Semua proses terjadi di memori browser. Menutup atau memuat ulang tab menghapus daftar halaman.
 - Foto yang tidak bisa dibaca browser (misalnya HEIC atau file rusak) ditolak dengan pesan; file lain tetap diproses.
-- Sisi terpanjang gambar dibatasi 3000 px saat ekspor supaya PDF tetap ringan.
+- Kualitas ekspor: foto JPEG yang tidak dipotong, tidak diputar, dan tetap berwarna ditanam apa adanya (resolusi penuh, tanpa kompresi ulang), hanya metadata GPS/kamera yang dibuang. Halaman yang diolah (potong, putar, EXIF miring, PNG/WebP, hitam-putih) ditulis ulang pada kualitas 0,95 dengan sisi terpanjang maksimal 4096 px.
+- Ukuran kecil di PDF A4 bisa karena foto aslinya memang beresolusi rendah (misalnya hasil kompresi chat); resolusi tidak bisa ditambah oleh aplikasi.
 
 ## Hosting di Vercel lewat GitHub
 
