@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { PDFDocument } from 'pdf-lib';
-import { buildPdf } from '../src/pdf.js';
+import { buildPdf, THIN_MARGIN } from '../src/pdf.js';
 
 // JPEG putih 1x1 piksel untuk uji pembuatan PDF di Node.
 const TINY_JPEG_BASE64 =
@@ -18,6 +18,15 @@ describe('buildPdf', () => {
     const { width, height } = doc.getPage(0).getSize();
     expect(width).toBe(1);
     expect(height).toBe(1);
+  });
+
+  it('adds the thin margin on every side when asked', async () => {
+    const bytes = await buildPdf([tinyJpegBlob()], { margin: THIN_MARGIN });
+    const doc = await PDFDocument.load(bytes);
+    const { width, height } = doc.getPage(0).getSize();
+    expect(THIN_MARGIN).toBeCloseTo(11.34, 2);
+    expect(width).toBeCloseTo(1 + THIN_MARGIN * 2, 2);
+    expect(height).toBeCloseTo(1 + THIN_MARGIN * 2, 2);
   });
 
   it('rejects input that is not a JPEG', async () => {

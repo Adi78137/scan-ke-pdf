@@ -55,7 +55,7 @@
       <section id="export-panel" class="export" hidden aria-labelledby="export-title">
         <div class="export-head">
           <h2 id="export-title">Jadikan satu file</h2>
-          <p>Semua halaman digabung berurutan. Tiap halaman seukuran fotonya, tanpa margin.</p>
+          <p>Semua halaman digabung berurutan, seukuran fotonya. Pilih penuh atau margin tipis 4 mm.</p>
         </div>
         <div class="export-controls">
           <label class="field">
@@ -70,6 +70,13 @@
             <div class="segmented">
               <label><input type="radio" name="color-mode" value="color" checked /><span>Warna asli</span></label>
               <label><input type="radio" name="color-mode" value="bw" /><span>Hitam-putih</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend class="field-label">Halaman</legend>
+            <div class="segmented">
+              <label><input type="radio" name="page-mode" value="full" checked /><span>Penuh</span></label>
+              <label><input type="radio" name="page-mode" value="margin" /><span>Margin tipis</span></label>
             </div>
           </fieldset>
           <button id="export-btn" class="btn-primary" type="button">Jadikan PDF</button>

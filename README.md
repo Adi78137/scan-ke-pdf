@@ -18,7 +18,7 @@ Butuh Node.js 20.19+ atau 22.12+.
 
 ## Yang perlu diketahui
 
-- Tiap halaman PDF seukuran fotonya (tanpa margin); foto mengisi penuh halaman.
+- Tiap halaman PDF seukuran fotonya. Di panel ekspor pilih **Penuh** (tanpa margin) atau **Margin tipis** (4 mm di tiap sisi).
 - Rotasi EXIF dari kamera HP dihormati, jadi foto potret tidak tampil miring.
 - Semua proses terjadi di memori browser. Menutup atau memuat ulang tab menghapus daftar halaman.
 - Foto yang tidak bisa dibaca browser (misalnya HEIC atau file rusak) ditolak dengan pesan; file lain tetap diproses.

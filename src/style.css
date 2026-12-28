@@ -557,7 +557,7 @@ main {
 
 .export-controls {
   display: grid;
-  grid-template-columns: minmax(220px, 1.4fr) auto auto;
+  grid-template-columns: minmax(200px, 1fr) auto auto auto;
   gap: 18px;
   align-items: end;
 }
@@ -868,7 +868,7 @@ main {
 
 /* ---------- Responsive ---------- */
 
-@media (max-width: 900px) {
+@media (max-width: 1040px) {
   .export-controls {
     grid-template-columns: 1fr;
     align-items: stretch;
