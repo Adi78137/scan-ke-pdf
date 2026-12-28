@@ -127,6 +127,7 @@ button:disabled {
 
 .site-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 4px;
 }
@@ -604,6 +605,56 @@ main {
   color: var(--ink-soft);
 }
 
+/* File card (Kompres PDF) */
+
+.file-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+}
+
+.file-card-icon {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--ink);
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+}
+
+.file-card-meta {
+  flex: 1 1 120px;
+  min-width: 0;
+}
+
+.file-card-name {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-card-info {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.file-card .btn-ghost {
+  flex: none;
+  margin-left: auto;
+}
+
 /* Export panel */
 
 .export {
@@ -630,6 +681,10 @@ main {
   max-width: 70ch;
   color: var(--night-soft-text);
   font-size: 0.9rem;
+}
+
+.export .hint {
+  color: var(--night-soft-text);
 }
 
 .export-controls {
@@ -769,6 +824,21 @@ main {
 
 .segmented input:disabled + span {
   opacity: 0.6;
+}
+
+/* Tiga pilihan: boleh turun baris saat teks diperbesar, kata tidak pernah dipotong. */
+.segmented.is-three {
+  flex-wrap: wrap;
+}
+
+.segmented.is-three label {
+  flex: 1 1 auto;
+}
+
+.segmented.is-three span {
+  padding-inline: 4px;
+  white-space: nowrap;
+  overflow-wrap: normal;
 }
 
 .btn-primary {
@@ -1089,6 +1159,10 @@ main {
     animation: card-in 0.24s var(--ease) backwards;
   }
 
+  .file-card {
+    animation: rise 0.3s var(--ease) backwards;
+  }
+
   .export {
     animation: rise 0.4s var(--ease) backwards;
   }
@@ -1137,6 +1211,22 @@ main {
 
   a.tool-tab:hover::after {
     transform: scaleX(1);
+  }
+}
+
+@media (min-width: 1181px) {
+  .export-controls.is-simple {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) auto;
+  }
+
+  .export-controls.is-simple > .field:first-child,
+  .export-controls.is-simple > .btn-primary {
+    grid-column: auto;
+    width: auto;
+  }
+
+  .export-controls.is-simple > .btn-primary {
+    padding-inline: 34px;
   }
 }
 

@@ -1,6 +1,6 @@
-# Scan ke PDF
+# Alat PDF
 
-Gabung beberapa foto surat atau dokumen jadi satu file PDF, sepenuhnya di browser. Tidak ada foto yang dikirim ke internet.
+Dua alat lokal di browser: gabung beberapa foto surat atau dokumen jadi satu PDF (**Scan ke PDF**), dan perkecil foto di dalam PDF tanpa mengubah teksnya (**Kompres PDF**). Tidak ada foto atau PDF yang dikirim ke internet.
 
 ## Menjalankan
 
@@ -16,6 +16,15 @@ Butuh Node.js 22.x.
 3. Tulis nama file (akhiran `.pdf` ditambahkan otomatis), pilih **Warna asli** atau **Hitam-putih**, **Kualitas foto** **Asli** atau **Pertajam**, ukuran kertas **Ikuti foto** atau **A4**, dan **Margin** tanpa atau 12 mm.
 4. Tekan **Jadikan PDF**. File langsung diunduh. Pada **Kualitas foto: Asli** (bawaan), foto JPEG berwarna (meski dipotong atau diputar) ditanam utuh ke PDF tanpa kompresi ulang; hanya mode hitam-putih, PNG/WebP, dan foto ber-EXIF cermin yang dirender ulang sebagai JPEG kualitas 0,95. Pada **Pertajam**, semua halaman dirender ulang (maksimal 4096 px, JPEG kualitas 0,96) dengan kontras ringan dan penajaman halus supaya tulisan lebih tegas.
 
+## Kompres PDF
+
+1. Pindah ke tab **Kompres PDF** di header.
+2. Tarik satu file PDF ke kotak unggah atau klik untuk memilihnya. Kartu file menampilkan jumlah halaman, ukuran, dan berapa foto yang bisa dikompres.
+3. Tulis nama file (bawaan `<nama-asli>-kompres.pdf`), pilih **Kualitas foto**: **Hemat** (120 DPI, JPEG 0,60), **Seimbang** (bawaan, 150 DPI, 0,76), atau **Tajam** (200 DPI, 0,86).
+4. Tekan **Kompres PDF**. File yang lebih kecil langsung diunduh dan panel menampilkan ukuran asli → hasil.
+
+Yang dikompres hanya gambar di dalam PDF: teks, huruf, link, dan ukuran/orientasi halaman tidak diubah, jadi teks tetap bisa dipilih dan dicari. Foto diperkecil agar sisi terpanjangnya tidak melebihi ukuran halaman terpanjang × DPI preset (maksimal 4096 px, gambar kecil tidak diperbesar) lalu disimpan ulang sebagai JPEG; kalau hasilnya tidak lebih kecil, gambar asli dipertahankan.
+
 ## Yang perlu diketahui
 
 - Ukuran halaman bisa **Ikuti foto** (halaman seukuran fotonya, 1 px = 1 pt) atau **A4** (foto dimuat utuh dan ditengahkan; orientasi A4 mengikuti foto). Margin 12 mm di tiap sisi bisa dipilih untuk keduanya.
@@ -26,6 +35,10 @@ Butuh Node.js 22.x.
 - **Pertajam** tidak menambah resolusi atau memulihkan foto buram; ia hanya menaikkan kontras sedikit (1,06 untuk warna, 1,2 untuk hitam-putih) dan menajamkan tepi secara halus (tanpa koreksi warna, jadi cap dan tanda tangan tidak bergeser warna). Untuk arsip yang harus persis aslinya, pakai **Asli**.
 - Ukuran kecil di PDF A4 bisa karena foto aslinya memang beresolusi rendah (misalnya hasil kompresi chat); resolusi tidak bisa ditambah oleh aplikasi.
 - Tampilan memakai Instrument Serif untuk judul; fontnya dibundel di aplikasi (lisensi SIL OFL), tanpa CDN. Animasi halus otomatis mati kalau perangkat memilih kurangi gerakan.
+- **Kompres PDF** menangani gambar JPEG dan PNG/Flate 8-bit RGB/grayscale. Gambar berformat khusus (JPEG 2000, JBIG2, CCITT, CMYK, 16-bit) dan gambar transparan/ber-mask dibiarkan utuh dan dihitung sebagai gambar dilewati.
+- PDF yang isinya teks semua tidak bisa dikecilkan tanpa mengubah teks menjadi gambar, jadi aplikasi menjelaskan itu dan tidak mengunduh file. PDF yang sudah kecil atau gambarnya tidak bisa dihemat juga tidak diunduh bila hasilnya tidak lebih kecil.
+- PDF terkunci password, rusak, atau bukan PDF ditolak dengan pesan. PDF bertanda tangan digital akan kehilangan tanda tangannya bila isinya diubah (file asli tidak pernah disentuh).
+- Pindah tab di header tidak menghapus halaman yang sudah dimuat di tab lain.
 
 ## Perintah
 

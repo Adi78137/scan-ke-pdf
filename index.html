@@ -7,14 +7,14 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self' ws://localhost:* ws://127.0.0.1:*; object-src 'none'; base-uri 'none'"
     />
-    <meta name="description" content="Gabung foto surat atau dokumen jadi satu PDF, sepenuhnya di browser." />
+    <meta name="description" content="Alat PDF lokal di browser: gabung foto jadi PDF dan perkecil ukuran PDF." />
     <link rel="icon" href="data:," />
     <title>Scan ke PDF, lokal di browsermu</title>
   </head>
   <body>
     <header class="site-head">
       <div class="site-head-inner">
-        <a class="brand" href="./" aria-label="Alat PDF">
+        <a class="brand" href="#scan" aria-label="Alat PDF">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6 3h8l4 4v14H6z" />
             <path d="M14 3v4h4" />
@@ -23,118 +23,214 @@
           <span>Alat PDF</span>
         </a>
         <nav class="site-nav" aria-label="Daftar alat">
-          <span class="tool-tab is-active" aria-current="page">Scan ke PDF</span>
+          <a class="tool-tab is-active" href="#scan" data-tool-tab="scan" aria-current="page">Scan ke PDF</a>
+          <a class="tool-tab" href="#kompres" data-tool-tab="kompres">Kompres PDF</a>
         </nav>
       </div>
     </header>
 
-    <header class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Alat lokal · tanpa upload</p>
-        <h1>Foto surat jadi satu PDF.</h1>
-        <p class="lede">
-          Susun, putar, dan potong halaman dengan rapi. Semua diproses di browser ini, fotomu tidak ke mana-mana.
-        </p>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 320 280" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
-          <g transform="rotate(-7 160 140)">
-            <rect x="86" y="32" width="146" height="196" rx="4" />
-            <path d="M106 76h82M106 94h106M106 112h64M106 130h98M106 148h74M106 166h88M106 184h52" />
-          </g>
-          <g transform="rotate(4 176 140)">
-            <rect class="sheet-front" x="106" y="42" width="146" height="196" rx="4" />
-            <path d="M126 70h70M126 88h106M126 106h82M126 124h98M126 142h58M126 160h90" />
-            <circle class="art-dot" cx="230" cy="66" r="4" stroke="none" />
-            <g transform="translate(196 196)">
-              <circle cx="24" cy="0" r="22" />
-              <text class="art-label" x="24" y="5.5" text-anchor="middle">PDF</text>
+    <div id="tool-scan" class="tool-view" data-tool="scan">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Alat lokal · tanpa upload</p>
+          <h1>Foto surat jadi satu PDF.</h1>
+          <p class="lede">
+            Susun, putar, dan potong halaman dengan rapi. Semua diproses di browser ini, fotomu tidak ke mana-mana.
+          </p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 320 280" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+            <g transform="rotate(-7 160 140)">
+              <rect x="86" y="32" width="146" height="196" rx="4" />
+              <path d="M106 76h82M106 94h106M106 112h64M106 130h98M106 148h74M106 166h88M106 184h52" />
             </g>
-          </g>
-          <path class="art-rule" d="M28 252h64" />
-        </svg>
-      </div>
-    </header>
-
-    <main>
-      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Tambah foto surat atau dokumen">
-        <span class="dropzone-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 15V4" />
-            <path d="m7.5 8.5 4.5-4.5 4.5 4.5" />
-            <path d="M5 20h14" />
+            <g transform="rotate(4 176 140)">
+              <rect class="sheet-front" x="106" y="42" width="146" height="196" rx="4" />
+              <path d="M126 70h70M126 88h106M126 106h82M126 124h98M126 142h58M126 160h90" />
+              <circle class="art-dot" cx="230" cy="66" r="4" stroke="none" />
+              <g transform="translate(196 196)">
+                <circle cx="24" cy="0" r="22" />
+                <text class="art-label" x="24" y="5.5" text-anchor="middle">PDF</text>
+              </g>
+            </g>
+            <path class="art-rule" d="M28 252h64" />
           </svg>
-        </span>
-        <span class="dropzone-text">
-          <strong class="copy-pointer">Tarik foto ke sini atau pilih file</strong>
-          <strong class="copy-touch">Ketuk untuk pilih foto</strong>
-          <small>JPG, PNG, atau WebP · bisa beberapa sekaligus</small>
-        </span>
-      </div>
-      <input id="file-input" class="sr-only" type="file" accept="image/*" multiple tabindex="-1" />
-      <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
-
-      <section id="workspace" class="workspace" hidden aria-labelledby="pages-title">
-        <div class="section-head">
-          <h2 id="pages-title">Halaman <span id="page-count" class="count">0</span></h2>
-          <button id="clear-all" class="btn-ghost" type="button">Kosongkan</button>
         </div>
-        <ol id="page-list" class="page-list"></ol>
-        <p class="hint">
-          <span class="hint-pointer">Seret kartu untuk mengubah urutan, atau pakai tombol panah.</span>
-          <span class="hint-touch">Pakai tombol panah di tiap kartu untuk mengubah urutan.</span>
-        </p>
-      </section>
+      </header>
 
-      <section id="export-panel" class="export" hidden aria-labelledby="export-title">
-        <div class="export-head">
-          <h2 id="export-title">Jadikan satu file</h2>
-          <p>Semua halaman digabung berurutan. Halaman bisa seukuran foto atau A4, dengan atau tanpa margin 12 mm.</p>
+      <main>
+        <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Tambah foto surat atau dokumen">
+          <span class="dropzone-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 15V4" />
+              <path d="m7.5 8.5 4.5-4.5 4.5 4.5" />
+              <path d="M5 20h14" />
+            </svg>
+          </span>
+          <span class="dropzone-text">
+            <strong class="copy-pointer">Tarik foto ke sini atau pilih file</strong>
+            <strong class="copy-touch">Ketuk untuk pilih foto</strong>
+            <small>JPG, PNG, atau WebP · bisa beberapa sekaligus</small>
+          </span>
         </div>
-        <div class="export-controls">
-          <label class="field">
-            <span class="field-label">Nama file</span>
-            <span class="filename-wrap">
-              <input id="filename" type="text" spellcheck="false" autocomplete="off" maxlength="120" placeholder="scan" />
-              <span class="suffix">.pdf</span>
+        <input id="file-input" class="sr-only" type="file" accept="image/*" multiple tabindex="-1" />
+        <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+
+        <section id="workspace" class="workspace" hidden aria-labelledby="pages-title">
+          <div class="section-head">
+            <h2 id="pages-title">Halaman <span id="page-count" class="count">0</span></h2>
+            <button id="clear-all" class="btn-ghost" type="button">Kosongkan</button>
+          </div>
+          <ol id="page-list" class="page-list"></ol>
+          <p class="hint">
+            <span class="hint-pointer">Seret kartu untuk mengubah urutan, atau pakai tombol panah.</span>
+            <span class="hint-touch">Pakai tombol panah di tiap kartu untuk mengubah urutan.</span>
+          </p>
+        </section>
+
+        <section id="export-panel" class="export" hidden aria-labelledby="export-title">
+          <div class="export-head">
+            <h2 id="export-title">Jadikan satu file</h2>
+            <p>Semua halaman digabung berurutan. Halaman bisa seukuran foto atau A4, dengan atau tanpa margin 12 mm.</p>
+          </div>
+          <div class="export-controls">
+            <label class="field">
+              <span class="field-label">Nama file</span>
+              <span class="filename-wrap">
+                <input id="filename" type="text" spellcheck="false" autocomplete="off" maxlength="120" placeholder="scan" />
+                <span class="suffix">.pdf</span>
+              </span>
+            </label>
+            <fieldset class="field">
+              <legend class="field-label">Tampilan</legend>
+              <div class="segmented">
+                <label><input type="radio" name="color-mode" value="color" checked /><span>Warna asli</span></label>
+                <label><input type="radio" name="color-mode" value="bw" /><span>Hitam-putih</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend class="field-label">Kualitas foto</legend>
+              <div class="segmented">
+                <label><input type="radio" name="enhance-mode" value="asli" checked /><span>Asli</span></label>
+                <label><input type="radio" name="enhance-mode" value="tajam" /><span>Pertajam</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend class="field-label">Ukuran kertas</legend>
+              <div class="segmented">
+                <label><input type="radio" name="size-mode" value="photo" checked /><span>Ikuti foto</span></label>
+                <label><input type="radio" name="size-mode" value="a4" /><span>A4</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend class="field-label">Margin</legend>
+              <div class="segmented">
+                <label><input type="radio" name="margin-mode" value="none" checked /><span>Tanpa</span></label>
+                <label><input type="radio" name="margin-mode" value="margin" /><span>12 mm</span></label>
+              </div>
+            </fieldset>
+            <button id="export-btn" class="btn-primary" type="button">Jadikan PDF</button>
+          </div>
+          <p id="progress" class="progress" role="status" aria-live="polite" hidden></p>
+        </section>
+      </main>
+    </div>
+
+    <div id="tool-kompres" class="tool-view" data-tool="kompres" hidden>
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Alat lokal · tanpa upload</p>
+          <h1>PDF kegedean? Kecilin di sini.</h1>
+          <p class="lede">
+            Perkecil foto di dalam PDF tanpa mengubah teks, huruf, atau tata letaknya. Semua diproses di browser ini, filenya tidak ke mana-mana.
+          </p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 320 280" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+            <g transform="rotate(-7 160 140)">
+              <rect x="86" y="32" width="146" height="196" rx="4" />
+              <path d="M106 76h82M106 94h106M106 112h64M106 130h98M106 148h74M106 166h88M106 184h52" />
+            </g>
+            <g transform="rotate(4 176 140)">
+              <rect class="sheet-front" x="106" y="42" width="146" height="196" rx="4" />
+              <path d="M126 70h70M126 88h106M126 106h82M126 124h98M126 142h58M126 160h90" />
+              <circle class="art-dot" cx="230" cy="66" r="4" stroke="none" />
+              <g transform="translate(196 196)">
+                <circle cx="24" cy="0" r="22" />
+                <path class="art-rule" d="M24-10v18M16 1l8 9 8-9" />
+              </g>
+            </g>
+            <path class="art-rule" d="M28 252h64" />
+          </svg>
+        </div>
+      </header>
+
+      <main>
+        <div id="compress-dropzone" class="dropzone" role="button" tabindex="0" aria-label="Pilih file PDF untuk dikompres">
+          <span class="dropzone-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 4v11" />
+              <path d="m7.5 10.5 4.5 4.5 4.5-4.5" />
+              <path d="M5 20h14" />
+            </svg>
+          </span>
+          <span class="dropzone-text">
+            <strong class="copy-pointer">Tarik PDF ke sini atau pilih file</strong>
+            <strong class="copy-touch">Ketuk untuk pilih PDF</strong>
+            <small>Satu file PDF · teks dan tata letak tidak diubah</small>
+          </span>
+        </div>
+        <input id="compress-file-input" class="sr-only" type="file" accept=".pdf,application/pdf" tabindex="-1" />
+        <p id="compress-notice" class="notice" role="status" aria-live="polite" hidden></p>
+
+        <section id="compress-file" class="workspace" hidden aria-label="File terpilih">
+          <div class="file-card">
+            <span class="file-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 3h8l4 4v14H6z" />
+                <path d="M14 3v4h4" />
+                <path d="M9 12h6M9 16h4" />
+              </svg>
             </span>
-          </label>
-          <fieldset class="field">
-            <legend class="field-label">Tampilan</legend>
-            <div class="segmented">
-              <label><input type="radio" name="color-mode" value="color" checked /><span>Warna asli</span></label>
-              <label><input type="radio" name="color-mode" value="bw" /><span>Hitam-putih</span></label>
+            <div class="file-card-meta">
+              <p id="compress-file-name" class="file-card-name"></p>
+              <p id="compress-file-info" class="file-card-info"></p>
             </div>
-          </fieldset>
-          <fieldset class="field">
-            <legend class="field-label">Kualitas foto</legend>
-            <div class="segmented">
-              <label><input type="radio" name="enhance-mode" value="asli" checked /><span>Asli</span></label>
-              <label><input type="radio" name="enhance-mode" value="tajam" /><span>Pertajam</span></label>
-            </div>
-          </fieldset>
-          <fieldset class="field">
-            <legend class="field-label">Ukuran kertas</legend>
-            <div class="segmented">
-              <label><input type="radio" name="size-mode" value="photo" checked /><span>Ikuti foto</span></label>
-              <label><input type="radio" name="size-mode" value="a4" /><span>A4</span></label>
-            </div>
-          </fieldset>
-          <fieldset class="field">
-            <legend class="field-label">Margin</legend>
-            <div class="segmented">
-              <label><input type="radio" name="margin-mode" value="none" checked /><span>Tanpa</span></label>
-              <label><input type="radio" name="margin-mode" value="margin" /><span>12 mm</span></label>
-            </div>
-          </fieldset>
-          <button id="export-btn" class="btn-primary" type="button">Jadikan PDF</button>
-        </div>
-        <p id="progress" class="progress" role="status" aria-live="polite" hidden></p>
-      </section>
-    </main>
+            <button id="compress-change" class="btn-ghost" type="button">Ganti file</button>
+          </div>
+        </section>
+
+        <section id="compress-export" class="export" hidden aria-labelledby="compress-export-title">
+          <div class="export-head">
+            <h2 id="compress-export-title">Atur hasilnya</h2>
+            <p>Teks, huruf, link, dan ukuran halaman tidak diubah. Hanya foto di dalam PDF yang diperkecil.</p>
+          </div>
+          <div class="export-controls is-simple">
+            <label class="field">
+              <span class="field-label">Nama file</span>
+              <span class="filename-wrap">
+                <input id="compress-filename" type="text" spellcheck="false" autocomplete="off" maxlength="120" placeholder="dokumen-kompres" />
+                <span class="suffix">.pdf</span>
+              </span>
+            </label>
+            <fieldset class="field">
+              <legend class="field-label">Kualitas foto</legend>
+              <div class="segmented is-three">
+                <label><input type="radio" name="compress-preset" value="hemat" /><span>Hemat</span></label>
+                <label><input type="radio" name="compress-preset" value="seimbang" checked /><span>Seimbang</span></label>
+                <label><input type="radio" name="compress-preset" value="tajam" /><span>Tajam</span></label>
+              </div>
+            </fieldset>
+            <button id="compress-btn" class="btn-primary" type="button">Kompres PDF</button>
+          </div>
+          <p id="compress-progress" class="progress" role="status" aria-live="polite" hidden></p>
+          <p class="hint">Gambar berformat khusus (misalnya JPEG 2000 atau scan hitam-putih JBIG2) dibiarkan apa adanya supaya tidak rusak.</p>
+        </section>
+      </main>
+    </div>
 
     <footer class="foot">
-      <p>Foto tidak pernah dikirim ke internet. Tutup tab ini dan semuanya hilang.</p>
+      <p>Foto dan PDF tidak pernah dikirim ke internet. Tutup tab ini dan semuanya hilang.</p>
     </footer>
 
     <script type="module" src="/src/main.js"></script>

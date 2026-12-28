@@ -314,7 +314,7 @@ els.fileInput.addEventListener('change', () => addFiles(els.fileInput.files));
 
 const hasFiles = (e) => [...(e.dataTransfer?.types ?? [])].includes('Files');
 window.addEventListener('dragover', (e) => {
-  if (!hasFiles(e)) return;
+  if (!hasFiles(e) || !toolActive('scan')) return;
   e.preventDefault();
   els.dropzone.classList.add('is-dragover');
 });
@@ -322,7 +322,7 @@ window.addEventListener('dragleave', (e) => {
   if (e.relatedTarget === null) els.dropzone.classList.remove('is-dragover');
 });
 window.addEventListener('drop', (e) => {
-  if (!hasFiles(e)) return;
+  if (!hasFiles(e) || !toolActive('scan')) return;
   e.preventDefault();
   els.dropzone.classList.remove('is-dragover');
   addFiles(e.dataTransfer.files);
@@ -456,4 +456,40 @@ window.addEventListener('beforeunload', (e) => {
   e.returnValue = '';
 });
 
+// --- Tab alat: #scan / #kompres ---
+const TOOLS = {
+  scan: { view: $('tool-scan'), title: 'Scan ke PDF, lokal di browsermu' },
+  kompres: { view: $('tool-kompres'), title: 'Kompres PDF, lokal di browsermu' },
+};
+const tabs = [...document.querySelectorAll('[data-tool-tab]')];
+let compressReady = false;
+
+function toolActive(name) {
+  return !TOOLS[name].view.hidden;
+}
+
+async function showTool() {
+  const name = location.hash === '#kompres' ? 'kompres' : 'scan';
+  for (const [key, tool] of Object.entries(TOOLS)) tool.view.hidden = key !== name;
+  for (const tab of tabs) {
+    const active = tab.dataset.toolTab === name;
+    tab.classList.toggle('is-active', active);
+    if (active) tab.setAttribute('aria-current', 'page');
+    else tab.removeAttribute('aria-current');
+  }
+  document.title = TOOLS[name].title;
+  if (name === 'kompres' && !compressReady) {
+    compressReady = true;
+    try {
+      const { initCompress } = await import('./compress-ui.js');
+      initCompress();
+    } catch (err) {
+      compressReady = false;
+      console.error(err);
+    }
+  }
+}
+
+window.addEventListener('hashchange', showTool);
 render();
+showTool();
