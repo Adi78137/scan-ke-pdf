@@ -95,7 +95,28 @@ function exifOrientation(seg) {
   return null;
 }
 
-export async function renderPage(page, { bw = false, maxDim = null, quality = 0.9 } = {}) {
+// Kadar ringan supaya teks surat lebih tegas tanpa halo atau mengubah warna cap/tanda tangan.
+export const ENHANCE_CONTRAST = 1.06;
+export const SHARPEN_AMOUNT = 0.14;
+
+// Unsharp mask 5 titik (pusat + 4 tetangga) pada RGBA; piksel tepi dibiarkan agar tidak ada artefak bingkai.
+export function sharpenPixels(data, width, height, amount = SHARPEN_AMOUNT) {
+  if (!amount || width < 3 || height < 3) return data;
+  const src = new Uint8ClampedArray(data);
+  const center = 1 + 4 * amount;
+  for (let y = 1; y < height - 1; y += 1) {
+    for (let x = 1; x < width - 1; x += 1) {
+      const i = (y * width + x) * 4;
+      for (let c = 0; c < 3; c += 1) {
+        const sum = src[i - 4 + c] + src[i + 4 + c] + src[i - width * 4 + c] + src[i + width * 4 + c];
+        data[i + c] = src[i + c] * center - amount * sum;
+      }
+    }
+  }
+  return data;
+}
+
+export async function renderPage(page, { bw = false, enhance = false, maxDim = null, quality = 0.9 } = {}) {
   const bitmap = await decodeImage(page.file);
   try {
     const { sx, sy, sw, sh } = sourceRect(page.crop, bitmap.width, bitmap.height);
@@ -112,10 +133,17 @@ export async function renderPage(page, { bw = false, maxDim = null, quality = 0.
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     if (bw) ctx.filter = 'grayscale(1) contrast(1.2)';
+    else if (enhance) ctx.filter = `contrast(${ENHANCE_CONTRAST})`;
 
     ctx.translate(canvas.width / 2, canvas.height / 2);
     ctx.rotate((rotation * Math.PI) / 180);
     ctx.drawImage(bitmap, sx, sy, sw, sh, (-sw * scale) / 2, (-sh * scale) / 2, sw * scale, sh * scale);
+
+    if (enhance) {
+      const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      sharpenPixels(image.data, canvas.width, canvas.height, SHARPEN_AMOUNT);
+      ctx.putImageData(image, 0, 0);
+    }
 
     const blob = await new Promise((resolve, reject) => {
       canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Gagal mengubah gambar jadi JPEG'))), 'image/jpeg', quality);

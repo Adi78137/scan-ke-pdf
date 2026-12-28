@@ -29,8 +29,17 @@ const els = {
 const colorInputs = [...document.querySelectorAll('input[name="color-mode"]')];
 const sizeInputs = [...document.querySelectorAll('input[name="size-mode"]')];
 const marginInputs = [...document.querySelectorAll('input[name="margin-mode"]')];
+const enhanceInputs = [...document.querySelectorAll('input[name="enhance-mode"]')];
 
-const state = { pages: [], bw: false, size: 'photo', margin: false, busy: false, importing: false };
+const state = {
+  pages: [],
+  bw: false,
+  enhance: false,
+  size: 'photo',
+  margin: false,
+  busy: false,
+  importing: false,
+};
 const thumbs = new Map(); // id -> { key, url }
 const entered = new Set(); // kartu yang sudah pernah tampil, supaya animasi masuk tidak terulang saat render ulang
 let nextId = 1;
@@ -249,13 +258,14 @@ function setBusy(busy) {
   els.exportBtn.disabled = busy;
   els.clearAll.disabled = busy;
   els.filename.disabled = busy;
-  for (const input of [...colorInputs, ...sizeInputs, ...marginInputs]) input.disabled = busy;
+  for (const input of [...colorInputs, ...sizeInputs, ...marginInputs, ...enhanceInputs]) input.disabled = busy;
 }
 
 async function handleExport() {
   if (state.busy || !state.pages.length) return;
   const pages = state.pages;
   const bw = state.bw;
+  const enhance = state.enhance;
   const margin = state.margin ? MARGIN_PT : 0;
   const pageSize = state.size;
   const filename = pdfFilename(els.filename.value, new Date());
@@ -266,6 +276,7 @@ async function handleExport() {
   try {
     const bytes = await exportPdf(pages, {
       bw,
+      enhance,
       margin,
       pageSize,
       onProgress: (i, n) => {
@@ -431,6 +442,11 @@ for (const input of sizeInputs) {
 for (const input of marginInputs) {
   input.addEventListener('change', () => {
     state.margin = input.value === 'margin';
+  });
+}
+for (const input of enhanceInputs) {
+  input.addEventListener('change', () => {
+    state.enhance = input.value === 'tajam';
   });
 }
 

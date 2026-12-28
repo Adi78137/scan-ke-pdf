@@ -112,21 +112,23 @@ export async function buildPdf(items, { title = 'Scan', margin = 0, pageSize = '
 }
 
 // JPEG berwarna (termasuk yang dipotong/diputar) disalin apa adanya ke PDF; yang perlu
-// diubah pikselnya (hitam-putih, PNG/WebP, EXIF cermin) dirender ulang.
-async function originalJpeg(page, bw) {
-  if (bw) return null;
+// diubah pikselnya (hitam-putih, pertajam, PNG/WebP, EXIF cermin) dirender ulang.
+async function originalJpeg(page, bw, enhance) {
+  if (bw || enhance) return null;
   const bytes = new Uint8Array(await page.file.arrayBuffer());
   const clean = cleanJpeg(bytes);
   if (!clean || EXIF_CW[clean.orientation] === undefined) return null;
   return { jpeg: clean.bytes, orientation: clean.orientation, crop: page.crop, rotation: page.rotation };
 }
 
-export async function exportPdf(pages, { bw = false, margin = 0, pageSize = 'photo', onProgress } = {}) {
+export async function exportPdf(pages, { bw = false, enhance = false, margin = 0, pageSize = 'photo', onProgress } = {}) {
   const items = [];
   for (let i = 0; i < pages.length; i += 1) {
     onProgress?.(i + 1, pages.length);
-    const original = await originalJpeg(pages[i], bw);
-    items.push(original ?? (await renderPage(pages[i], { bw, maxDim: 4096, quality: 0.95 })));
+    const original = await originalJpeg(pages[i], bw, enhance);
+    items.push(
+      original ?? (await renderPage(pages[i], { bw, enhance, maxDim: 4096, quality: enhance ? 0.96 : 0.95 })),
+    );
   }
   return buildPdf(items, { margin, pageSize });
 }

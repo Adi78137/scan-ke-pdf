@@ -634,9 +634,18 @@ main {
 
 .export-controls {
   display: grid;
-  grid-template-columns: minmax(150px, 1fr) auto auto auto auto;
-  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 16px;
   align-items: end;
+}
+
+.export-controls > .field:first-child {
+  grid-column: span 2;
+}
+
+.export-controls > .btn-primary {
+  grid-column: 3 / -1;
+  width: 100%;
 }
 
 .field {
@@ -1152,6 +1161,11 @@ main {
     align-items: stretch;
   }
 
+  .export-controls > .field:first-child,
+  .export-controls > .btn-primary {
+    grid-column: auto;
+  }
+
   .export .btn-primary {
     width: 100%;
   }
@@ -1165,7 +1179,8 @@ main {
     align-items: end;
   }
 
-  .export-controls > .field:first-child {
+  .export-controls > .field:first-child,
+  .export-controls > .btn-primary {
     grid-column: 1 / -1;
   }
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { cleanJpeg, sourceRect, rotatedSize, fitScale } from '../src/image.js';
+import { cleanJpeg, fitScale, rotatedSize, sharpenPixels, sourceRect } from '../src/image.js';
 
 describe('sourceRect', () => {
   it('uses the whole image when there is no crop', () => {
@@ -37,6 +37,69 @@ describe('fitScale', () => {
     expect(fitScale(3000, 6000, 3000)).toBe(0.5);
     expect(fitScale(1000, 1000, 3000)).toBe(1);
     expect(fitScale(5000, 4000, null)).toBe(1);
+  });
+});
+
+function solidRgba(width, height, value = 128) {
+  const data = new Uint8ClampedArray(width * height * 4);
+  for (let i = 0; i < data.length; i += 4) {
+    data[i] = value;
+    data[i + 1] = value;
+    data[i + 2] = value;
+    data[i + 3] = 255;
+  }
+  return data;
+}
+
+describe('sharpenPixels', () => {
+  it('leaves a flat area unchanged', () => {
+    const data = solidRgba(5, 5, 128);
+    sharpenPixels(data, 5, 5, 0.14);
+    expect([...data].every((v, i) => (i % 4 === 3 ? v === 255 : v === 128))).toBe(true);
+  });
+
+  it('brightens a pixel brighter than its neighbours and darkens a darker one', () => {
+    const width = 5;
+    const data = solidRgba(5, 5, 100);
+    const center = (2 * width + 2) * 4;
+    data[center] = data[center + 1] = data[center + 2] = 170;
+    data[center + 3] = 255;
+    sharpenPixels(data, 5, 5, 0.14);
+    expect(data[center]).toBe(209);
+    expect(data[center + 1]).toBe(209);
+    expect(data[center + 3]).toBe(255);
+
+    const darkData = solidRgba(5, 5, 150);
+    darkData[center] = darkData[center + 1] = darkData[center + 2] = 60;
+    sharpenPixels(darkData, 5, 5, 0.14);
+    expect(darkData[center]).toBe(10);
+  });
+
+  it('does not touch edge or corner pixels and keeps alpha', () => {
+    const data = solidRgba(5, 5, 128);
+    const center = (2 * 5 + 2) * 4;
+    data[center] = data[center + 1] = data[center + 2] = 250;
+    data[0] = 250; // pojok kiri atas
+    data[4] = 10; // tepi atas
+    const edge = [];
+    for (let y = 0; y < 5; y += 1) {
+      for (let x = 0; x < 5; x += 1) {
+        if (x === 0 || y === 0 || x === 4 || y === 4) edge.push((y * 5 + x) * 4);
+      }
+    }
+    const before = edge.map((i) => [data[i], data[i + 1], data[i + 2], data[i + 3]]);
+    sharpenPixels(data, 5, 5, 0.14);
+    expect(edge.map((i) => [data[i], data[i + 1], data[i + 2], data[i + 3]])).toEqual(before);
+    expect(data[center]).toBe(255);
+    expect(data[center + 3]).toBe(255);
+  });
+
+  it('returns an unchanged copy when amount is zero', () => {
+    const data = solidRgba(5, 5, 128);
+    data[3 * 4 + 4 + 0] = 240;
+    const original = Uint8ClampedArray.from(data);
+    sharpenPixels(data, 5, 5, 0);
+    expect(Array.from(data)).toEqual(Array.from(original));
   });
 });
 

@@ -13,8 +13,8 @@ Butuh Node.js 22.x.
 
 1. Di HP, ketuk kotak unggah untuk memilih foto dari galeri. Di komputer, tarik foto ke kotak atau klik untuk memilih file (JPG, PNG, atau WebP; bisa banyak sekaligus).
 2. Atur tiap halaman: putar, potong, geser urutan (seret kartu di komputer, atau tombol **Geser kiri/kanan**), hapus.
-3. Tulis nama file (akhiran `.pdf` ditambahkan otomatis), pilih **Warna asli** atau **Hitam-putih**, ukuran kertas **Ikuti foto** atau **A4**, dan **Margin** tanpa atau 12 mm.
-4. Tekan **Jadikan PDF**. File langsung diunduh. Foto JPEG berwarna (meski dipotong atau diputar) ditanam utuh ke PDF tanpa kompresi ulang; hanya mode hitam-putih, PNG/WebP, dan foto ber-EXIF cermin yang dirender ulang sebagai JPEG kualitas 0,95.
+3. Tulis nama file (akhiran `.pdf` ditambahkan otomatis), pilih **Warna asli** atau **Hitam-putih**, **Kualitas foto** **Asli** atau **Pertajam**, ukuran kertas **Ikuti foto** atau **A4**, dan **Margin** tanpa atau 12 mm.
+4. Tekan **Jadikan PDF**. File langsung diunduh. Pada **Kualitas foto: Asli** (bawaan), foto JPEG berwarna (meski dipotong atau diputar) ditanam utuh ke PDF tanpa kompresi ulang; hanya mode hitam-putih, PNG/WebP, dan foto ber-EXIF cermin yang dirender ulang sebagai JPEG kualitas 0,95. Pada **Pertajam**, semua halaman dirender ulang (maksimal 4096 px, JPEG kualitas 0,96) dengan kontras ringan dan penajaman halus supaya tulisan lebih tegas.
 
 ## Yang perlu diketahui
 
@@ -22,7 +22,8 @@ Butuh Node.js 22.x.
 - Rotasi EXIF dari kamera HP dihormati, jadi foto potret tidak tampil miring.
 - Semua proses terjadi di memori browser. Menutup atau memuat ulang tab menghapus daftar halaman.
 - Foto yang tidak bisa dibaca browser (misalnya HEIC atau file rusak) ditolak dengan pesan; file lain tetap diproses.
-- Kualitas ekspor: foto JPEG berwarna ditanam apa adanya (resolusi penuh, tanpa kompresi ulang) termasuk saat dipotong, diputar, atau punya orientasi EXIF; pemotongan dan putaran diatur lewat transformasi PDF. Yang dibuang hanya metadata GPS/kamera. Halaman yang pikselnya memang harus diubah (mode hitam-putih, PNG/WebP, EXIF cermin) ditulis ulang pada kualitas 0,95 dengan sisi terpanjang maksimal 4096 px.
+- Kualitas ekspor: dengan **Asli**, foto JPEG berwarna ditanam apa adanya (resolusi penuh, tanpa kompresi ulang) termasuk saat dipotong, diputar, atau punya orientasi EXIF; pemotongan dan putaran diatur lewat transformasi PDF. Yang dibuang hanya metadata GPS/kamera. Halaman yang pikselnya memang harus diubah (mode hitam-putih, PNG/WebP, EXIF cermin) ditulis ulang pada kualitas 0,95 dengan sisi terpanjang maksimal 4096 px.
+- **Pertajam** tidak menambah resolusi atau memulihkan foto buram; ia hanya menaikkan kontras sedikit (1,06 untuk warna, 1,2 untuk hitam-putih) dan menajamkan tepi secara halus (tanpa koreksi warna, jadi cap dan tanda tangan tidak bergeser warna). Untuk arsip yang harus persis aslinya, pakai **Asli**.
 - Ukuran kecil di PDF A4 bisa karena foto aslinya memang beresolusi rendah (misalnya hasil kompresi chat); resolusi tidak bisa ditambah oleh aplikasi.
 - Tampilan memakai Instrument Serif untuk judul; fontnya dibundel di aplikasi (lisensi SIL OFL), tanpa CDN. Animasi halus otomatis mati kalau perangkat memilih kurangi gerakan.
 
