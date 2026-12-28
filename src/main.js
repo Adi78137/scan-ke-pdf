@@ -134,21 +134,21 @@ function buildCard(page, index) {
   const actions = document.createElement('div');
   actions.className = 'page-actions';
   const defs = [
-    ['rotate-left', 'rotateLeft', 'Putar ke kiri'],
-    ['rotate-right', 'rotateRight', 'Putar ke kanan'],
-    ['crop', 'crop', 'Potong'],
-    ['left', 'left', 'Geser ke kiri'],
-    ['right', 'right', 'Geser ke kanan'],
-    ['remove', 'remove', 'Hapus halaman'],
+    ['rotate-left', 'rotateLeft', 'Putar ke kiri', 'Putar kiri'],
+    ['rotate-right', 'rotateRight', 'Putar ke kanan', 'Putar kanan'],
+    ['crop', 'crop', 'Potong', 'Potong'],
+    ['left', 'left', 'Geser ke kiri', 'Geser kiri'],
+    ['right', 'right', 'Geser ke kanan', 'Geser kanan'],
+    ['remove', 'remove', 'Hapus halaman', 'Hapus'],
   ];
-  for (const [action, iconName, label] of defs) {
+  for (const [action, iconName, label, short] of defs) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `icon-btn${action === 'remove' ? ' danger' : ''}`;
     btn.dataset.action = action;
     btn.title = label;
     btn.setAttribute('aria-label', label);
-    btn.innerHTML = icon(iconName);
+    btn.innerHTML = `${icon(iconName)}<span class="icon-btn-label" aria-hidden="true">${short}</span>`;
     if (action === 'left' && index === 0) btn.disabled = true;
     if (action === 'right' && index === state.pages.length - 1) btn.disabled = true;
     actions.append(btn);
@@ -371,7 +371,10 @@ els.pageList.addEventListener('dragover', (e) => {
     return;
   }
   const rect = card.getBoundingClientRect();
-  const after = e.clientX > rect.left + rect.width / 2;
+  // Di layar sempit kartu tersusun ke bawah, jadi arah seret mengikuti sumbu Y.
+  const after = window.matchMedia('(max-width: 600px)').matches
+    ? e.clientY > rect.top + rect.height / 2
+    : e.clientX > rect.left + rect.width / 2;
   card.classList.add(after ? 'drop-after' : 'drop-before');
   dropTarget = { id: card.dataset.id, after };
 });

@@ -12,7 +12,7 @@
   --teal-soft: #cfe6e2;
   --yellow: #f4cf63;
   --navy: #10122b;
-  --danger: #b8372f;
+  --danger: #a82e26;
   --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
@@ -28,6 +28,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
@@ -37,6 +38,12 @@ body {
 
 [hidden] {
   display: none !important;
+}
+
+.copy-touch,
+.hint-touch,
+.icon-btn-label {
+  display: none;
 }
 
 .sr-only {
@@ -65,6 +72,7 @@ input {
 
 button {
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 button:disabled {
@@ -228,8 +236,10 @@ main {
     border-color 0.15s ease;
 }
 
-.dropzone:hover {
-  background: #fff8ec;
+@media (hover: hover) {
+  .dropzone:hover {
+    background: #fff8ec;
+  }
 }
 
 .dropzone.is-dragover {
@@ -304,9 +314,10 @@ main {
 
 .section-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 10px 16px;
 }
 
 .section-head h2 {
@@ -335,7 +346,7 @@ main {
 }
 
 .btn-ghost {
-  height: 40px;
+  height: 44px;
   padding: 0 16px;
   border: 1.5px solid var(--ink);
   border-radius: 10px;
@@ -347,8 +358,10 @@ main {
     transform 0.12s ease;
 }
 
-.btn-ghost:hover:not(:disabled) {
-  background: var(--pink-soft);
+@media (hover: hover) {
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--pink-soft);
+  }
 }
 
 .btn-ghost:active:not(:disabled) {
@@ -492,7 +505,8 @@ main {
 }
 
 .icon-btn {
-  height: 36px;
+  height: 44px;
+  padding: 0;
   display: grid;
   place-items: center;
   border: 1.5px solid var(--ink);
@@ -503,18 +517,27 @@ main {
     transform 0.1s ease;
 }
 
-.icon-btn:hover:not(:disabled) {
-  background: var(--pink-soft);
+.icon-btn svg {
+  flex: none;
+}
+
+.icon-btn.danger {
+  color: var(--danger);
 }
 
 .icon-btn:active:not(:disabled) {
   transform: translateY(1px);
 }
 
-.icon-btn.danger:hover:not(:disabled) {
-  background: #f8d9d3;
-  border-color: var(--danger);
-  color: var(--danger);
+@media (hover: hover) {
+  .icon-btn:hover:not(:disabled) {
+    background: var(--pink-soft);
+  }
+
+  .icon-btn.danger:hover:not(:disabled) {
+    background: #f8d9d3;
+    border-color: var(--danger);
+  }
 }
 
 .icon-btn:disabled {
@@ -586,7 +609,7 @@ main {
   display: flex;
   align-items: center;
   gap: 4px;
-  height: 48px;
+  height: 53px;
   padding: 0 14px;
   background: var(--white);
   color: var(--ink);
@@ -605,7 +628,8 @@ main {
   height: 100%;
   border: 0;
   background: transparent;
-  font-size: 0.98rem;
+  /* 16px mencegah Safari iOS memperbesar halaman saat kolom nama difokuskan. */
+  font-size: 1rem;
   font-weight: 600;
   outline: none;
 }
@@ -623,8 +647,9 @@ main {
 .segmented {
   display: flex;
   gap: 4px;
-  height: 48px;
-  padding: 4px;
+  width: 100%;
+  min-height: 53px;
+  padding: 3px;
   background: #22254a;
   border: 1.5px solid #3d426e;
   border-radius: 12px;
@@ -633,6 +658,8 @@ main {
 .segmented label {
   position: relative;
   display: flex;
+  flex: 1 1 0;
+  min-width: 0;
   cursor: pointer;
 }
 
@@ -646,8 +673,11 @@ main {
 
 .segmented span {
   display: inline-flex;
+  flex: 1;
   align-items: center;
-  padding: 0 15px;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
   border-radius: 8px;
   color: #d8d3e6;
   font-size: 0.86rem;
@@ -673,7 +703,7 @@ main {
 }
 
 .btn-primary {
-  height: 48px;
+  height: 53px;
   padding: 0 24px;
   border: 1.5px solid var(--ink);
   border-radius: 12px;
@@ -689,10 +719,12 @@ main {
     box-shadow 0.12s ease;
 }
 
-.btn-primary:hover:not(:disabled) {
-  background: #f7b4d1;
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 #05060f;
+@media (hover: hover) {
+  .btn-primary:hover:not(:disabled) {
+    background: #f7b4d1;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 #05060f;
+  }
 }
 
 .btn-primary:active:not(:disabled) {
@@ -804,14 +836,25 @@ main {
   touch-action: none;
 }
 
+.crop-box.is-full {
+  cursor: crosshair;
+}
+
 .crop-handle {
   position: absolute;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   border: 1.5px solid var(--ink);
   border-radius: 50%;
   background: var(--pink);
   touch-action: none;
+}
+
+/* Area sentuh 44 px tanpa memperbesar bulatan. */
+.crop-handle::after {
+  content: '';
+  position: absolute;
+  inset: -11px;
 }
 
 .crop-handle[data-corner='nw'] {
@@ -862,11 +905,26 @@ main {
   box-shadow: 2px 2px 0 var(--ink);
 }
 
-.crop-actions .btn-primary:hover:not(:disabled) {
-  box-shadow: 3px 3px 0 var(--ink);
+@media (hover: hover) {
+  .crop-actions .btn-primary:hover:not(:disabled) {
+    box-shadow: 3px 3px 0 var(--ink);
+  }
 }
 
 /* ---------- Responsive ---------- */
+
+/* Layar sentuh: ganti teks yang menyebut seret/tarik dengan petunjuk ketuk. */
+@media (hover: none) and (pointer: coarse) {
+  .copy-pointer,
+  .hint-pointer {
+    display: none;
+  }
+
+  .copy-touch,
+  .hint-touch {
+    display: inline;
+  }
+}
 
 @media (max-width: 1040px) {
   .export-controls {
@@ -879,38 +937,135 @@ main {
   }
 }
 
+/* Tablet dan ponsel lanskap: panel ekspor dua kolom, bukan satu kolom memanjang. */
+@media (min-width: 601px) and (max-width: 1040px) {
+  .export-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: end;
+  }
+
+  .export-controls > .field:first-child,
+  .export .btn-primary {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 760px) {
   .hero {
     grid-template-columns: 1fr;
-    padding: 36px 18px 22px;
-    gap: 18px;
+    padding: 28px max(18px, env(safe-area-inset-right)) 20px max(18px, env(safe-area-inset-left));
+    gap: 0;
   }
 
   .hero-art {
     display: none;
   }
 
+  .eyebrow {
+    margin-bottom: 12px;
+    padding: 4px 11px;
+    font-size: 0.68rem;
+  }
+
+  .hero h1 {
+    margin-bottom: 12px;
+    font-size: clamp(2.15rem, 10.4vw, 3rem);
+  }
+
+  .lede {
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
   main {
-    padding: 0 18px 28px;
+    padding: 0 max(18px, env(safe-area-inset-right)) 28px max(18px, env(safe-area-inset-left));
+    gap: 18px;
   }
 
   .foot {
-    padding: 0 18px 32px;
+    padding: 0 max(18px, env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom))
+      max(18px, env(safe-area-inset-left));
   }
 
   .dropzone {
-    padding: 18px;
-    gap: 14px;
+    padding: 16px;
+    gap: 12px;
+    border-radius: 18px;
+  }
+
+  .dropzone-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+  }
+
+  .dropzone-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .dropzone-text strong {
+    font-size: 1rem;
+  }
+
+  .dropzone-text small {
+    font-size: 0.8rem;
+  }
+
+  .section-head h2 {
+    font-size: 1.45rem;
+  }
+
+  .notice {
+    padding: 10px 12px;
+    font-size: 0.86rem;
+  }
+
+  .page-list {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+  }
+
+  /* Tombol ikon diberi label singkat supaya bisa dipahami tanpa hover. */
+  .icon-btn {
+    height: auto;
+    min-height: 48px;
+    padding: 5px 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .icon-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .icon-btn-label {
+    display: inline;
+  }
+
+  .hint {
+    font-size: 0.8rem;
   }
 
   .export {
     padding: 22px 18px;
     border-radius: 20px;
+    gap: 18px;
   }
 
-  .page-list {
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 14px;
+  .export-controls {
+    gap: 16px;
+  }
+
+  .export-head p {
+    font-size: 0.86rem;
   }
 
   .crop-form {
@@ -918,9 +1073,160 @@ main {
   }
 }
 
-@media (max-width: 420px) {
+/* Ponsel: tiap halaman jadi baris ringkas, thumbnail di kiri dan tombol berlabel di kanan. */
+@media (max-width: 600px) {
   .page-list {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .page-card {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-areas:
+      'thumb meta'
+      'thumb name'
+      'thumb actions';
+    grid-template-rows: auto auto 1fr;
+    column-gap: 12px;
+    row-gap: 4px;
+    align-items: start;
+    padding: 12px;
+    border-radius: 14px;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .page-meta {
+    grid-area: meta;
+  }
+
+  .thumb {
+    grid-area: thumb;
+    width: 100%;
+    aspect-ratio: auto;
+    align-self: stretch;
+  }
+
+  .page-name {
+    grid-area: name;
+    font-size: 0.8rem;
+  }
+
+  .page-actions {
+    grid-area: actions;
+    align-self: end;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  /* Pasangan tombol: putar, potong/hapus, lalu geser urutan. */
+  .page-actions .icon-btn[data-action='rotate-left'] {
+    order: 1;
+  }
+
+  .page-actions .icon-btn[data-action='rotate-right'] {
+    order: 2;
+  }
+
+  .page-actions .icon-btn[data-action='crop'] {
+    order: 3;
+  }
+
+  .page-actions .icon-btn[data-action='remove'] {
+    order: 4;
+  }
+
+  .page-actions .icon-btn[data-action='left'] {
+    order: 5;
+  }
+
+  .page-actions .icon-btn[data-action='right'] {
+    order: 6;
+  }
+
+  .page-card.drop-before::after,
+  .page-card.drop-after::after {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: auto;
+    width: auto;
+    height: 4px;
+  }
+
+  .page-card.drop-before::after {
+    top: -8px;
+  }
+
+  .page-card.drop-after::after {
+    bottom: -8px;
+  }
+
+  .crop-dialog {
+    width: calc(100vw - 24px);
+    max-height: 92vh;
+    max-height: 92dvh;
+    overflow: auto;
+    border-radius: 16px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .crop-form {
+    gap: 12px;
+  }
+
+  .crop-form h2 {
+    font-size: 1.35rem;
+  }
+
+  .crop-hint {
+    font-size: 0.82rem;
+  }
+
+  .crop-stage img {
+    max-height: 42vh;
+    max-height: 42dvh;
+  }
+
+  .crop-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .crop-actions .btn-primary,
+  .crop-actions .btn-ghost {
+    height: 48px;
+  }
+
+  .crop-actions .spacer {
+    display: none;
+  }
+
+  .crop-actions [data-act='cancel'] {
+    order: 1;
+  }
+
+  .crop-actions [data-act='apply'] {
+    order: 2;
+  }
+
+  .crop-actions [data-act='reset'] {
+    order: 3;
+    grid-column: 1 / -1;
+  }
+}
+
+/* Ponsel lebar: enam tombol muat dalam 3 kolom x 2 baris. */
+@media (min-width: 431px) and (max-width: 600px) {
+  .page-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .page-actions .icon-btn[data-action] {
+    order: 0;
   }
 }
 

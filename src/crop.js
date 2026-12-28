@@ -67,6 +67,7 @@ export function openCropDialog(page) {
       box.style.top = `${rect.y * 100}%`;
       box.style.width = `${rect.w * 100}%`;
       box.style.height = `${rect.h * 100}%`;
+      box.classList.toggle('is-full', isFull(rect));
     };
 
     const finish = (value) => {
@@ -103,7 +104,8 @@ export function openCropDialog(page) {
       const handle = e.target.closest('.crop-handle');
       if (handle) {
         drag = { mode: 'resize', corner: handle.dataset.corner, orig: { ...rect } };
-      } else if (e.target.closest('.crop-box')) {
+      } else if (e.target.closest('.crop-box') && !isFull(rect)) {
+        // Kotak penuh tidak bisa digeser, jadi seretan pertama selalu membuat pilihan baru.
         drag = { mode: 'move', start: p, orig: { ...rect } };
       } else {
         drag = { mode: 'new', start: p, orig: { ...rect } };

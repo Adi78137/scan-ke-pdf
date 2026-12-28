@@ -4,6 +4,9 @@
   "version": "1.0.0",
   "description": "Gabung foto surat atau dokumen jadi satu PDF, sepenuhnya di browser.",
   "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",

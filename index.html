@@ -2,13 +2,14 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self' ws://localhost:* ws://127.0.0.1:*; object-src 'none'; base-uri 'none'"
     />
     <meta name="description" content="Gabung foto surat atau dokumen jadi satu PDF, sepenuhnya di browser." />
-    <title>Scan ke PDF — lokal di browsermu</title>
+    <link rel="icon" href="data:," />
+    <title>Scan ke PDF, lokal di browsermu</title>
   </head>
   <body>
     <header class="hero">
@@ -16,7 +17,7 @@
         <p class="eyebrow">Alat lokal · tanpa upload</p>
         <h1>Foto surat jadi satu <em>PDF.</em></h1>
         <p class="lede">
-          Susun, putar, dan potong halaman dengan rapi. Semua diproses di browser ini — fotomu tidak ke mana-mana.
+          Susun, putar, dan potong halaman dengan rapi. Semua diproses di browser ini, fotomu tidak ke mana-mana.
         </p>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -36,7 +37,8 @@
           </svg>
         </span>
         <span class="dropzone-text">
-          <strong>Tarik foto ke sini atau pilih file</strong>
+          <strong class="copy-pointer">Tarik foto ke sini atau pilih file</strong>
+          <strong class="copy-touch">Ketuk untuk pilih foto</strong>
           <small>JPG, PNG, atau WebP · bisa beberapa sekaligus</small>
         </span>
       </div>
@@ -49,7 +51,10 @@
           <button id="clear-all" class="btn-ghost" type="button">Kosongkan</button>
         </div>
         <ol id="page-list" class="page-list"></ol>
-        <p class="hint">Seret kartu untuk mengubah urutan, atau pakai tombol panah.</p>
+        <p class="hint">
+          <span class="hint-pointer">Seret kartu untuk mengubah urutan, atau pakai tombol panah.</span>
+          <span class="hint-touch">Pakai tombol panah di tiap kartu untuk mengubah urutan.</span>
+        </p>
       </section>
 
       <section id="export-panel" class="export" hidden aria-labelledby="export-title">
