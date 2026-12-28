@@ -18,7 +18,7 @@ Butuh Node.js 20.19+ atau 22.12+.
 
 ## Yang perlu diketahui
 
-- Tiap halaman jadi kertas A4 (mengikuti orientasi foto) dengan margin 10 mm.
+- Tiap halaman PDF seukuran fotonya (tanpa margin); foto mengisi penuh halaman.
 - Rotasi EXIF dari kamera HP dihormati, jadi foto potret tidak tampil miring.
 - Semua proses terjadi di memori browser. Menutup atau memuat ulang tab menghapus daftar halaman.
 - Foto yang tidak bisa dibaca browser (misalnya HEIC atau file rusak) ditolak dengan pesan; file lain tetap diproses.
