@@ -12,28 +12,57 @@
     <title>Scan ke PDF, lokal di browsermu</title>
   </head>
   <body>
+    <header class="site-head">
+      <div class="site-head-inner">
+        <a class="brand" href="./" aria-label="Alat PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3h8l4 4v14H6z" />
+            <path d="M14 3v4h4" />
+            <path d="M9 12h6M9 16h4" />
+          </svg>
+          <span>Alat PDF</span>
+        </a>
+        <nav class="site-nav" aria-label="Daftar alat">
+          <span class="tool-tab is-active" aria-current="page">Scan ke PDF</span>
+        </nav>
+      </div>
+    </header>
+
     <header class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">Alat lokal · tanpa upload</p>
-        <h1>Foto surat jadi satu <em>PDF.</em></h1>
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Alat lokal · tanpa upload</p>
+        <h1>Foto surat jadi satu PDF.</h1>
         <p class="lede">
           Susun, putar, dan potong halaman dengan rapi. Semua diproses di browser ini, fotomu tidak ke mana-mana.
         </p>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <div class="snap snap-back"></div>
-        <div class="snap snap-mid"></div>
-        <div class="snap snap-front"><span>PDF</span></div>
+        <svg viewBox="0 0 320 280" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="rotate(-7 160 140)">
+            <rect x="86" y="32" width="146" height="196" rx="4" />
+            <path d="M106 76h82M106 94h106M106 112h64M106 130h98M106 148h74M106 166h88M106 184h52" />
+          </g>
+          <g transform="rotate(4 176 140)">
+            <rect class="sheet-front" x="106" y="42" width="146" height="196" rx="4" />
+            <path d="M126 70h70M126 88h106M126 106h82M126 124h98M126 142h58M126 160h90" />
+            <circle class="art-dot" cx="230" cy="66" r="4" stroke="none" />
+            <g transform="translate(196 196)">
+              <circle cx="24" cy="0" r="22" />
+              <text class="art-label" x="24" y="5.5" text-anchor="middle">PDF</text>
+            </g>
+          </g>
+          <path class="art-rule" d="M28 252h64" />
+        </svg>
       </div>
     </header>
 
     <main>
       <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Tambah foto surat atau dokumen">
         <span class="dropzone-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="3" />
-            <circle cx="8.5" cy="8.5" r="1.5" />
-            <path d="M21 15l-5-5L5 21" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 15V4" />
+            <path d="m7.5 8.5 4.5-4.5 4.5 4.5" />
+            <path d="M5 20h14" />
           </svg>
         </span>
         <span class="dropzone-text">

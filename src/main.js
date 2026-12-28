@@ -32,6 +32,7 @@ const marginInputs = [...document.querySelectorAll('input[name="margin-mode"]')]
 
 const state = { pages: [], bw: false, size: 'photo', margin: false, busy: false, importing: false };
 const thumbs = new Map(); // id -> { key, url }
+const entered = new Set(); // kartu yang sudah pernah tampil, supaya animasi masuk tidak terulang saat render ulang
 let nextId = 1;
 let filenameTouched = false;
 
@@ -108,6 +109,10 @@ async function ensureThumb(page, img, holder) {
 function buildCard(page, index) {
   const li = document.createElement('li');
   li.className = 'page-card';
+  if (!entered.has(page.id)) {
+    entered.add(page.id);
+    li.classList.add('is-new');
+  }
   li.dataset.id = page.id;
   li.draggable = true;
 

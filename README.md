@@ -24,6 +24,7 @@ Butuh Node.js 22.x.
 - Foto yang tidak bisa dibaca browser (misalnya HEIC atau file rusak) ditolak dengan pesan; file lain tetap diproses.
 - Kualitas ekspor: foto JPEG berwarna ditanam apa adanya (resolusi penuh, tanpa kompresi ulang) termasuk saat dipotong, diputar, atau punya orientasi EXIF; pemotongan dan putaran diatur lewat transformasi PDF. Yang dibuang hanya metadata GPS/kamera. Halaman yang pikselnya memang harus diubah (mode hitam-putih, PNG/WebP, EXIF cermin) ditulis ulang pada kualitas 0,95 dengan sisi terpanjang maksimal 4096 px.
 - Ukuran kecil di PDF A4 bisa karena foto aslinya memang beresolusi rendah (misalnya hasil kompresi chat); resolusi tidak bisa ditambah oleh aplikasi.
+- Tampilan memakai Instrument Serif untuk judul; fontnya dibundel di aplikasi (lisensi SIL OFL), tanpa CDN. Animasi halus otomatis mati kalau perangkat memilih kurangi gerakan.
 
 ## Perintah
 
