@@ -9,6 +9,7 @@ import {
   setCrop,
 } from './state.js';
 import { decodeImage, renderPage } from './image.js';
+import { detectBitmapCrop } from './autocrop.js';
 import { exportPdf, MARGIN_PT } from './pdf.js';
 import { openCropDialog } from './crop.js';
 
@@ -208,13 +209,25 @@ async function addFiles(fileList) {
 
   const added = [];
   const failed = [];
+  let autoCropped = 0;
   for (const file of files) {
+    let bmp;
     try {
-      const bmp = await decodeImage(file);
-      bmp.close();
-      added.push(createPage(file, `p${nextId++}`));
+      bmp = await decodeImage(file);
+      const page = createPage(file, `p${nextId++}`);
+      let crop = null;
+      try {
+        crop = detectBitmapCrop(bmp);
+      } catch {
+        // Deteksi gagal bukan alasan menolak foto; biarkan utuh.
+      }
+      const [next] = setCrop([page], page.id, crop);
+      if (next.crop) autoCropped += 1;
+      added.push(next);
     } catch {
       failed.push(file.name || 'tanpa nama');
+    } finally {
+      bmp?.close();
     }
   }
   state.importing = false;
@@ -225,12 +238,15 @@ async function addFiles(fileList) {
     setPages([...state.pages, ...added]);
   }
 
+  const addedText = autoCropped
+    ? `${added.length} foto ditambahkan. ${autoCropped} dipotong otomatis.`
+    : `${added.length} foto ditambahkan.`;
   if (failed.length && added.length) {
-    setNotice(`${added.length} foto ditambahkan. Tidak bisa dibaca: ${failed.join(', ')}.`, 'error');
+    setNotice(`${addedText} Tidak bisa dibaca: ${failed.join(', ')}.`, 'error');
   } else if (failed.length) {
     setNotice(`Tidak bisa membaca: ${failed.join(', ')}. Pakai JPG, PNG, atau WebP.`, 'error');
   } else {
-    setNotice(`${added.length} foto ditambahkan.`);
+    setNotice(addedText);
   }
 }
 

@@ -11,8 +11,8 @@ Butuh Node.js 22.x.
 
 ## Cara pakai
 
-1. Di HP, ketuk kotak unggah untuk memilih foto dari galeri. Di komputer, tarik foto ke kotak atau klik untuk memilih file (JPG, PNG, atau WebP; bisa banyak sekaligus).
-2. Atur tiap halaman: putar, potong, geser urutan (seret kartu di komputer, atau tombol **Geser kiri/kanan**), hapus.
+1. Di HP, ketuk kotak unggah untuk memilih foto dari galeri. Di komputer, tarik foto ke kotak atau klik untuk memilih file (JPG, PNG, atau WebP; bisa banyak sekaligus). Kalau kertas di foto terlihat jelas, pinggiran meja/latar langsung dipotong otomatis dan kartu diberi label **Dipotong**; kalau tidak yakin, foto dibiarkan utuh.
+2. Atur tiap halaman: putar, potong (termasuk **Pakai seluruh foto** untuk membatalkan potongan otomatis), geser urutan (seret kartu di komputer, atau tombol **Geser kiri/kanan**), hapus.
 3. Tulis nama file (akhiran `.pdf` ditambahkan otomatis), pilih **Warna asli** atau **Hitam-putih**, **Kualitas foto** **Asli** atau **Pertajam**, ukuran kertas **Ikuti foto** atau **A4**, dan **Margin** tanpa atau 12 mm.
 4. Tekan **Jadikan PDF**. File langsung diunduh. Pada **Kualitas foto: Asli** (bawaan), foto JPEG berwarna (meski dipotong atau diputar) ditanam utuh ke PDF tanpa kompresi ulang; hanya mode hitam-putih, PNG/WebP, dan foto ber-EXIF cermin yang dirender ulang sebagai JPEG kualitas 0,95. Pada **Pertajam**, semua halaman dirender ulang (maksimal 4096 px, JPEG kualitas 0,96) dengan kontras ringan dan penajaman halus supaya tulisan lebih tegas.
 
@@ -37,6 +37,7 @@ Teks diambil dari PDF di browser lalu disusun ulang menjadi paragraf dan judul: 
 
 - Ukuran halaman bisa **Ikuti foto** (halaman seukuran fotonya, 1 px = 1 pt) atau **A4** (foto dimuat utuh dan ditengahkan; orientasi A4 mengikuti foto). Margin 12 mm di tiap sisi bisa dipilih untuk keduanya.
 - Rotasi EXIF dari kamera HP dihormati, jadi foto potret tidak tampil miring.
+- Potong otomatis hanya ada di **Scan ke PDF** dan hanya memotong lurus sejajar foto (tanpa koreksi perspektif): kertas miring tetap miring dengan sedikit latar di sudut kotak. Deteksi memakai salinan kecil foto, lalu hasilnya dipakai untuk pratinjau dan PDF. Foto yang kertasnya tidak yakin dikenali (foto full-bleed, dua kertas, latar ramai, latar putih serupa kertas, bayangan hampir menutup semua kertas) dibiarkan utuh tanpa label. Kertas dengan bingkai atau pita gelap penuh di tepi kertas bisa terpotong di dalam bingkai, dan benda terang segi empat yang bukan kertas (misalnya layar putih) bisa ikut terdeteksi; kembalikan lewat **Potong** lalu **Pakai seluruh foto**.
 - Semua proses terjadi di memori browser. Menutup atau memuat ulang tab menghapus daftar halaman.
 - Foto yang tidak bisa dibaca browser (misalnya HEIC atau file rusak) ditolak dengan pesan; file lain tetap diproses.
 - Kualitas ekspor: dengan **Asli**, foto JPEG berwarna ditanam apa adanya (resolusi penuh, tanpa kompresi ulang) termasuk saat dipotong, diputar, atau punya orientasi EXIF; pemotongan dan putaran diatur lewat transformasi PDF. Yang dibuang hanya metadata GPS/kamera. Halaman yang pikselnya memang harus diubah (mode hitam-putih, PNG/WebP, EXIF cermin) ditulis ulang pada kualitas 0,95 dengan sisi terpanjang maksimal 4096 px.
