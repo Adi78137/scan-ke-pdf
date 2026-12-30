@@ -1,6 +1,6 @@
 # Alat PDF
 
-Dua alat lokal di browser: gabung beberapa foto surat atau dokumen jadi satu PDF (**Scan ke PDF**), dan perkecil foto di dalam PDF tanpa mengubah teksnya (**Kompres PDF**). Tidak ada foto atau PDF yang dikirim ke internet.
+Tiga alat lokal di browser: gabung beberapa foto surat atau dokumen jadi satu PDF (**Scan ke PDF**), perkecil foto di dalam PDF tanpa mengubah teksnya (**Kompres PDF**), dan ubah teks PDF jadi dokumen Word yang bisa diedit (**PDF ke Word**). Tidak ada foto atau PDF yang dikirim ke internet.
 
 ## Menjalankan
 
@@ -25,6 +25,14 @@ Butuh Node.js 22.x.
 
 Yang dikompres hanya gambar di dalam PDF: teks, huruf, link, dan ukuran/orientasi halaman tidak diubah, jadi teks tetap bisa dipilih dan dicari. Foto diperkecil agar sisi terpanjangnya tidak melebihi ukuran halaman terpanjang × DPI preset (maksimal 4096 px, gambar kecil tidak diperbesar) lalu disimpan ulang sebagai JPEG; kalau hasilnya tidak lebih kecil, gambar asli dipertahankan.
 
+## PDF ke Word
+
+1. Pindah ke tab **PDF ke Word** di header.
+2. Tarik satu file PDF berteks ke kotak unggah atau klik untuk memilihnya. Kartu file menampilkan jumlah halaman, ukuran, dan berapa halaman yang ada teksnya.
+3. Tulis nama file (bawaan `<nama-asli>.docx`) lalu tekan **Jadikan Word**. File `.docx` langsung diunduh dan bisa diedit di Word, Google Docs, atau LibreOffice.
+
+Teks diambil dari PDF di browser lalu disusun ulang menjadi paragraf dan judul: baris yang berdekatan digabung jadi satu paragraf, baris yang lebih besar dari teks utama jadi Heading 1 atau Heading 2, tebal/miring/ukuran huruf dipertahankan sedapat mungkin, dan antar halaman PDF diberi page break. Tabel, kolom, gambar, link, header/footer berulang, daftar bernomor, dan ukuran halaman tidak ikut terbawa. PDF hasil scan atau foto tanpa teks tidak bisa diubah karena belum ada OCR; halaman tanpa teks di PDF campuran dilewati dan diberitahukan. PDF terkunci password, rusak, atau bukan PDF ditolak dengan pesan.
+
 ## Yang perlu diketahui
 
 - Ukuran halaman bisa **Ikuti foto** (halaman seukuran fotonya, 1 px = 1 pt) atau **A4** (foto dimuat utuh dan ditengahkan; orientasi A4 mengikuti foto). Margin 12 mm di tiap sisi bisa dipilih untuk keduanya.
@@ -38,7 +46,8 @@ Yang dikompres hanya gambar di dalam PDF: teks, huruf, link, dan ukuran/orientas
 - **Kompres PDF** menangani gambar JPEG dan PNG/Flate 8-bit RGB/grayscale. Gambar berformat khusus (JPEG 2000, JBIG2, CCITT, CMYK, 16-bit) dan gambar transparan/ber-mask dibiarkan utuh dan dihitung sebagai gambar dilewati.
 - PDF yang isinya teks semua tidak bisa dikecilkan tanpa mengubah teks menjadi gambar, jadi aplikasi menjelaskan itu dan tidak mengunduh file. PDF yang sudah kecil atau gambarnya tidak bisa dihemat juga tidak diunduh bila hasilnya tidak lebih kecil.
 - PDF terkunci password, rusak, atau bukan PDF ditolak dengan pesan. PDF bertanda tangan digital akan kehilangan tanda tangannya bila isinya diubah (file asli tidak pernah disentuh).
-- Pindah tab di header tidak menghapus halaman yang sudah dimuat di tab lain.
+- **PDF ke Word** memakai `pdf.js` yang dibundel lokal dan baru dimuat saat tab **PDF ke Word** dibuka. PDF dengan font CJK atau encoding langka yang butuh paket CMap tambahan bisa kehilangan sebagian teks; font Latin dan font dengan peta ToUnicode berjalan normal.
+- Pindah tab di header tidak menghapus halaman atau file yang sudah dimuat di tab lain.
 
 ## Perintah
 

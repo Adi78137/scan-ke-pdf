@@ -456,20 +456,30 @@ window.addEventListener('beforeunload', (e) => {
   e.returnValue = '';
 });
 
-// --- Tab alat: #scan / #kompres ---
+// --- Tab alat: #scan / #kompres / #word ---
 const TOOLS = {
   scan: { view: $('tool-scan'), title: 'Scan ke PDF, lokal di browsermu' },
   kompres: { view: $('tool-kompres'), title: 'Kompres PDF, lokal di browsermu' },
+  word: { view: $('tool-word'), title: 'PDF ke Word, lokal di browsermu' },
 };
+const LOADERS = {
+  kompres: async () => (await import('./compress-ui.js')).initCompress(),
+  word: async () => (await import('./word-ui.js')).initWord(),
+};
+const loaded = {};
 const tabs = [...document.querySelectorAll('[data-tool-tab]')];
-let compressReady = false;
+
+function currentTool() {
+  const hash = location.hash.slice(1);
+  return Object.hasOwn(TOOLS, hash) ? hash : 'scan';
+}
 
 function toolActive(name) {
   return !TOOLS[name].view.hidden;
 }
 
 async function showTool() {
-  const name = location.hash === '#kompres' ? 'kompres' : 'scan';
+  const name = currentTool();
   for (const [key, tool] of Object.entries(TOOLS)) tool.view.hidden = key !== name;
   for (const tab of tabs) {
     const active = tab.dataset.toolTab === name;
@@ -478,13 +488,13 @@ async function showTool() {
     else tab.removeAttribute('aria-current');
   }
   document.title = TOOLS[name].title;
-  if (name === 'kompres' && !compressReady) {
-    compressReady = true;
+  const load = LOADERS[name];
+  if (load && !loaded[name]) {
+    loaded[name] = true;
     try {
-      const { initCompress } = await import('./compress-ui.js');
-      initCompress();
+      await load();
     } catch (err) {
-      compressReady = false;
+      loaded[name] = false;
       console.error(err);
     }
   }

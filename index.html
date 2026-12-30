@@ -7,7 +7,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self' ws://localhost:* ws://127.0.0.1:*; object-src 'none'; base-uri 'none'"
     />
-    <meta name="description" content="Alat PDF lokal di browser: gabung foto jadi PDF dan perkecil ukuran PDF." />
+    <meta name="description" content="Alat PDF lokal di browser: gabung foto jadi PDF, perkecil ukuran PDF, dan ubah PDF berteks jadi Word yang bisa diedit." />
     <link rel="icon" href="data:," />
     <title>Scan ke PDF, lokal di browsermu</title>
   </head>
@@ -25,6 +25,7 @@
         <nav class="site-nav" aria-label="Daftar alat">
           <a class="tool-tab is-active" href="#scan" data-tool-tab="scan" aria-current="page">Scan ke PDF</a>
           <a class="tool-tab" href="#kompres" data-tool-tab="kompres">Kompres PDF</a>
+          <a class="tool-tab" href="#word" data-tool-tab="word">PDF ke Word</a>
         </nav>
       </div>
     </header>
@@ -225,6 +226,92 @@
           </div>
           <p id="compress-progress" class="progress" role="status" aria-live="polite" hidden></p>
           <p class="hint">Gambar berformat khusus (misalnya JPEG 2000 atau scan hitam-putih JBIG2) dibiarkan apa adanya supaya tidak rusak.</p>
+        </section>
+      </main>
+    </div>
+
+    <div id="tool-word" class="tool-view" data-tool="word" hidden>
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Alat lokal · tanpa upload</p>
+          <h1>PDF jadi Word yang bisa diedit.</h1>
+          <p class="lede">
+            Ambil teks dari PDF lalu susun ulang jadi dokumen Word (.docx). Judul, paragraf, tebal, dan miring dipertahankan sedapat mungkin. Semua diproses di browser ini, filenya tidak ke mana-mana.
+          </p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 320 280" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+            <g transform="rotate(-7 160 140)">
+              <rect x="86" y="32" width="146" height="196" rx="4" />
+              <path d="M106 76h82M106 94h106M106 112h64M106 130h98M106 148h74M106 166h88M106 184h52" />
+            </g>
+            <g transform="rotate(4 176 140)">
+              <rect class="sheet-front" x="106" y="42" width="146" height="196" rx="4" />
+              <path stroke-width="2.2" d="M126 70h82" />
+              <path d="M126 92h106M126 110h82M126 128h98M126 146h58M126 164h90" />
+              <circle class="art-dot" cx="230" cy="66" r="4" stroke="none" />
+              <g transform="translate(196 196)">
+                <circle cx="24" cy="0" r="22" />
+                <text class="art-label is-small" x="24" y="4" text-anchor="middle">DOCX</text>
+              </g>
+            </g>
+            <path class="art-rule" d="M28 252h64" />
+          </svg>
+        </div>
+      </header>
+
+      <main>
+        <div id="word-dropzone" class="dropzone" role="button" tabindex="0" aria-label="Pilih file PDF untuk diubah ke Word">
+          <span class="dropzone-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3h8l4 4v14H6z" />
+              <path d="M14 3v4h4" />
+              <path d="M9 12h6M9 16h4" />
+            </svg>
+          </span>
+          <span class="dropzone-text">
+            <strong class="copy-pointer">Tarik PDF ke sini atau pilih file</strong>
+            <strong class="copy-touch">Ketuk untuk pilih PDF</strong>
+            <small>Satu file PDF berteks · hasilnya .docx yang bisa diedit</small>
+          </span>
+        </div>
+        <input id="word-file-input" class="sr-only" type="file" accept=".pdf,application/pdf" tabindex="-1" />
+        <p id="word-notice" class="notice" role="status" aria-live="polite" hidden></p>
+
+        <section id="word-file" class="workspace" hidden aria-label="File terpilih">
+          <div class="file-card">
+            <span class="file-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 3h8l4 4v14H6z" />
+                <path d="M14 3v4h4" />
+                <path d="M9 12h6M9 16h4" />
+              </svg>
+            </span>
+            <div class="file-card-meta">
+              <p id="word-file-name" class="file-card-name"></p>
+              <p id="word-file-info" class="file-card-info"></p>
+            </div>
+            <button id="word-change" class="btn-ghost" type="button">Ganti file</button>
+          </div>
+        </section>
+
+        <section id="word-export" class="export" hidden aria-labelledby="word-export-title">
+          <div class="export-head">
+            <h2 id="word-export-title">Atur hasilnya</h2>
+            <p>Teks diambil lalu disusun jadi paragraf dan judul. Tabel, kolom, gambar, link, dan ukuran halaman tidak ikut terbawa.</p>
+          </div>
+          <div class="export-controls is-pair">
+            <label class="field">
+              <span class="field-label">Nama file</span>
+              <span class="filename-wrap">
+                <input id="word-filename" type="text" spellcheck="false" autocomplete="off" maxlength="120" placeholder="dokumen" />
+                <span class="suffix">.docx</span>
+              </span>
+            </label>
+            <button id="word-btn" class="btn-primary" type="button">Jadikan Word</button>
+          </div>
+          <p id="word-progress" class="progress" role="status" aria-live="polite" hidden></p>
+          <p class="hint">PDF hasil scan belum bisa diubah karena belum ada OCR. Halaman yang hanya berisi gambar akan dilewati.</p>
         </section>
       </main>
     </div>

@@ -251,6 +251,11 @@ button:disabled {
   letter-spacing: 0.08em;
 }
 
+.art-label.is-small {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
 /* ---------- Main ---------- */
 
 main {
@@ -1227,6 +1232,41 @@ main {
 
   .export-controls.is-simple > .btn-primary {
     padding-inline: 34px;
+  }
+
+  .export-controls.is-pair {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .export-controls.is-pair > .field:first-child,
+  .export-controls.is-pair > .btn-primary {
+    grid-column: auto;
+    width: auto;
+  }
+
+  .export-controls.is-pair > .btn-primary {
+    padding-inline: 34px;
+  }
+}
+
+/* Tiga tab harus muat satu baris di ponsel sempit. */
+@media (max-width: 360px) {
+  .site-head-inner {
+    column-gap: 8px;
+  }
+
+  .site-nav {
+    gap: 0;
+  }
+
+  .tool-tab {
+    padding: 0 5px;
+    font-size: 0.82rem;
+  }
+
+  .tool-tab::after {
+    left: 5px;
+    right: 5px;
   }
 }
 
