@@ -9,6 +9,8 @@ import {
   setCrop,
 } from './state.js';
 import { decodeImage, renderPage } from './image.js';
+import { isHeic } from './heic.js';
+import { convertHeicToJpeg } from './heic-convert.js';
 import { detectBitmapCrop } from './autocrop.js';
 import { exportPdf, MARGIN_PT } from './pdf.js';
 import { openCropDialog } from './crop.js';
@@ -213,8 +215,14 @@ async function addFiles(fileList) {
   for (const file of files) {
     let bmp;
     try {
-      bmp = await decodeImage(file);
-      const page = createPage(file, `p${nextId++}`);
+      // HEIC dari iPhone diubah sekali ke JPEG di sini; seterusnya halaman diperlakukan seperti JPEG biasa.
+      let pageFile = file;
+      if (await isHeic(file)) {
+        setNotice(`Mengubah HEIC ke JPEG (${added.length + failed.length + 1} dari ${files.length})…`);
+        pageFile = await convertHeicToJpeg(file, 0.95);
+      }
+      bmp = await decodeImage(pageFile);
+      const page = createPage(pageFile, `p${nextId++}`);
       let crop = null;
       try {
         crop = detectBitmapCrop(bmp);
@@ -244,7 +252,7 @@ async function addFiles(fileList) {
   if (failed.length && added.length) {
     setNotice(`${addedText} Tidak bisa dibaca: ${failed.join(', ')}.`, 'error');
   } else if (failed.length) {
-    setNotice(`Tidak bisa membaca: ${failed.join(', ')}. Pakai JPG, PNG, atau WebP.`, 'error');
+    setNotice(`Tidak bisa membaca: ${failed.join(', ')}. Pakai JPG, PNG, WebP, atau HEIC.`, 'error');
   } else {
     setNotice(addedText);
   }

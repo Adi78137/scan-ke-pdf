@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self' ws://localhost:* ws://127.0.0.1:*; object-src 'none'; base-uri 'none'"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self' ws://localhost:* ws://127.0.0.1:*; object-src 'none'; base-uri 'none'"
     />
-    <meta name="description" content="Alat PDF lokal di browser: gabung foto jadi PDF, perkecil ukuran PDF, kecilkan ukuran foto, dan ubah PDF berteks jadi Word yang bisa diedit." />
+    <meta name="description" content="Alat PDF lokal di browser: gabung foto jadi PDF, perkecil ukuran PDF, kecilkan ukuran foto (termasuk HEIC), dan ubah PDF berteks jadi Word yang bisa diedit." />
     <link rel="icon" href="data:," />
     <title>Scan ke PDF, lokal di browsermu</title>
   </head>
@@ -72,10 +72,10 @@
           <span class="dropzone-text">
             <strong class="copy-pointer">Tarik foto ke sini atau pilih file</strong>
             <strong class="copy-touch">Ketuk untuk pilih foto</strong>
-            <small>JPG, PNG, atau WebP · bisa beberapa sekaligus</small>
+            <small>JPG, PNG, WebP, atau HEIC · bisa beberapa sekaligus</small>
           </span>
         </div>
-        <input id="file-input" class="sr-only" type="file" accept="image/*" multiple tabindex="-1" />
+        <input id="file-input" class="sr-only" type="file" accept="image/*,.heic,.heif,image/heic,image/heif" multiple tabindex="-1" />
         <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
 
         <section id="workspace" class="workspace" hidden aria-labelledby="pages-title">
@@ -360,10 +360,10 @@
           <span class="dropzone-text">
             <strong class="copy-pointer">Tarik foto ke sini atau pilih file</strong>
             <strong class="copy-touch">Ketuk untuk pilih foto</strong>
-            <small>Satu foto JPG, PNG, atau WebP · hasilnya JPEG</small>
+            <small>Satu foto JPG, PNG, WebP, atau HEIC · hasilnya JPEG</small>
           </span>
         </div>
-        <input id="foto-file-input" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" tabindex="-1" />
+        <input id="foto-file-input" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" tabindex="-1" />
         <p id="foto-notice" class="notice" role="status" aria-live="polite" hidden></p>
 
         <section id="foto-file" class="workspace" hidden aria-label="File terpilih">
@@ -386,7 +386,7 @@
         <section id="foto-export" class="export" hidden aria-labelledby="foto-export-title">
           <div class="export-head">
             <h2 id="foto-export-title">Atur hasilnya</h2>
-            <p>Resolusi dan kualitas disesuaikan otomatis supaya ukuran file tidak melewati target. Foto yang sudah di bawah target diunduh apa adanya.</p>
+            <p>Resolusi dan kualitas disesuaikan otomatis supaya ukuran file tidak melewati target. Foto yang sudah di bawah target diunduh apa adanya; foto HEIC selalu diubah ke JPEG.</p>
           </div>
           <div class="export-controls is-simple">
             <label class="field">
@@ -406,7 +406,7 @@
             <button id="foto-btn" class="btn-primary" type="button">Kecilkan Foto</button>
           </div>
           <p id="foto-progress" class="progress" role="status" aria-live="polite" hidden></p>
-          <p class="hint">1 KB dihitung 1.000 byte supaya aman di batas unggah mana pun. Metadata seperti lokasi dan kamera dibuang saat foto dikompres. Target 10–51.200 KB.</p>
+          <p class="hint">1 KB dihitung 1.000 byte supaya aman di batas unggah mana pun. Metadata seperti lokasi dan kamera dibuang saat foto dikompres atau diubah dari HEIC. Target 10–51.200 KB.</p>
         </section>
       </main>
     </div>

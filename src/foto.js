@@ -65,7 +65,7 @@ export async function shrinkToTarget({ width, height, target, encode, minSide = 
 }
 
 const INVALID_FILENAME = /[\\/:*?"<>|\u0000-\u001f]/g;
-const IMAGE_EXT = /\.(jpe?g|png|webp)$/i;
+const IMAGE_EXT = /\.(jpe?g|png|webp|heic|heif)$/i;
 
 function cleanName(input) {
   return String(input ?? '')

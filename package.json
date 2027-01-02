@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@fontsource/instrument-serif": "^6.0.0",
+    "libheif-js": "1.23.7",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^6.5.438"
   },

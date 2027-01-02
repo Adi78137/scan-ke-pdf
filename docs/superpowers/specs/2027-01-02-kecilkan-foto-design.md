@@ -10,7 +10,7 @@ Pengguna punya foto besar (contoh: foto KTP 3 MB) yang harus diunggah ke situs d
 ## Keputusan
 
 - Tab baru `#foto` di header, terpisah dari **Scan ke PDF**, **Kompres PDF**, dan **PDF ke Word**. Alat lama tidak diubah.
-- Satu foto per proses (JPG, PNG, atau WebP), mengikuti pola **Kompres PDF** dan **PDF ke Word**.
+- Satu foto per proses (JPG, PNG, WebP, atau HEIC; dukungan HEIC ditambahkan belakangan, lihat `2027-01-02-heic-support-design.md`), mengikuti pola **Kompres PDF** dan **PDF ke Word**.
 - Target ukuran bebas diisi dalam KB: bawaan 600 KB, rentang 10–51.200 KB.
 - 1 KB dihitung 1.000 byte. Dengan begitu target 600 KB berarti hasil ≤ 600.000 byte, aman baik situs memakai 1 KB = 1.000 byte maupun 1.024 byte.
 - Hasil foto yang dikompres selalu JPEG dengan nama bawaan `<nama-asli>-kecil.jpg`. Nama file bisa diubah; karakter tidak sah dibersihkan dan nama kosong jatuh ke nama bawaan.
@@ -42,7 +42,8 @@ Pengguna punya foto besar (contoh: foto KTP 3 MB) yang harus diunggah ke situs d
 - Pesan setelah menambah file: `4000 × 3000 px · 3.0 MB`.
 - Setelah berhasil: file terunduh otomatis, progres berbunyi misalnya `Foto siap diunduh: ktp-3mb-kecil.jpg (3.0 MB → 489 KB, 1715 × 1286 px).`
 - Target tidak sah menampilkan pesan `Target ukuran harus antara 10 dan 51200 KB.` dan tidak memproses.
-- File bukan foto ditolak dengan `File harus berupa foto JPG, PNG, atau WebP.`; file foto rusak ditolak dengan pesan tidak bisa membaca.
+- File bukan foto ditolak dengan `File harus berupa foto JPG, PNG, WebP, atau HEIC.`; file foto rusak ditolak dengan pesan tidak bisa membaca.
+- Foto HEIC diubah ke JPEG kualitas 0,95 saat dimuat; akhiran selalu `.jpg`, dan kalau JPEG hasil ubahan sudah di bawah target, file itu langsung diunduh tanpa dikompres ulang.
 - Nama file diisi ulang dari nama foto baru dan progres direset saat foto baru dimuat; target ukuran yang sudah diisi tetap dipertahankan. Pindah tab tidak menghapus foto yang sudah dimuat.
 
 ## Batasan yang diketahui
@@ -51,7 +52,7 @@ Pengguna punya foto besar (contoh: foto KTP 3 MB) yang harus diunggah ke situs d
 - Tidak ada pilihan format output (selalu JPEG untuk foto yang dikompres), tidak ada crop/rotate manual, dan tidak ada pratinjau hasil sebelum diunduh.
 - Kompresi bersifat lossy; target sangat kecil (misalnya 10 KB) menurunkan resolusi sampai 160 px sisi terpanjang dan kualitas 0,20 sehingga teks kecil bisa tidak terbaca.
 - Foto yang sudah di bawah target tidak diubah, jadi metadata seperti lokasi tetap ada di file asli yang diunduh; metadata hanya hilang saat foto dikompres ulang.
-- Format yang tidak bisa didecode browser (misalnya HEIC) belum didukung.
+- HEIC didukung lewat decoder `libheif` (WASM) di Web Worker; format lain yang tidak bisa didecode (misalnya AVIF) dan file rusak tetap ditolak.
 - Nama file yang sudah ada akhiran gambar (misalnya `foto.png`) dibersihkan dulu sebelum akhiran hasil ditambahkan; nama yang isinya hanya tanda baca jatuh ke nama cadangan `<nama-asli>-kecil`.
 - Target dihitung dari ukuran file yang dihasilkan browser (JPEG kanvas), bukan ukuran yang dibaca server tujuan.
 

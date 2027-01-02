@@ -1,4 +1,6 @@
 import { decodeImage } from './image.js';
+import { isHeic } from './heic.js';
+import { convertHeicToJpeg } from './heic-convert.js';
 import { formatSize } from './compress.js';
 import {
   MAX_TARGET_KB,
@@ -31,6 +33,7 @@ const els = {
 
 const state = {
   file: null,
+  jpeg: null, // hasil ubahan HEIC ke JPEG; null untuk foto biasa
   size: 0,
   width: 0,
   height: 0,
@@ -68,14 +71,14 @@ function setBusy(busy) {
 
 function isImageFile(file) {
   const type = String(file?.type ?? '').toLowerCase();
-  return type.startsWith('image/') || /\.(jpe?g|png|webp)$/i.test(file?.name ?? '');
+  return type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(file?.name ?? '');
 }
 
 // Akhiran mengikuti hasil: foto yang sudah di bawah target diunduh apa adanya,
-// sedangkan foto yang dikompres selalu ditulis ulang sebagai JPEG.
+// sedangkan foto yang dikompres atau berasal dari HEIC selalu ditulis ulang sebagai JPEG.
 function syncSuffix() {
   const kb = parseTargetKb(els.target.value);
-  const original = !!state.file && kb !== null && state.size <= targetBytes(kb);
+  const original = !!state.file && !state.jpeg && kb !== null && state.size <= targetBytes(kb);
   els.suffix.textContent = original ? fotoExtension(state.file) : '.jpg';
 }
 
@@ -98,7 +101,7 @@ function openPicker() {
 async function loadFile(file) {
   if (!file || state.busy || state.loading) return;
   if (!isImageFile(file)) {
-    setNotice('File harus berupa foto JPG, PNG, atau WebP.', 'error');
+    setNotice('File harus berupa foto JPG, PNG, WebP, atau HEIC.', 'error');
     return;
   }
   state.loading = true;
@@ -109,8 +112,14 @@ async function loadFile(file) {
   els.progress.hidden = true;
   els.progress.textContent = '';
   state.file = null;
+  state.jpeg = null;
   try {
-    const bmp = await decodeImage(file);
+    let jpeg = null;
+    if (await isHeic(file)) {
+      setNotice('Mengubah HEIC ke JPEG…');
+      jpeg = await convertHeicToJpeg(file, 0.95);
+    }
+    const bmp = await decodeImage(jpeg ?? file);
     try {
       state.width = bmp.width;
       state.height = bmp.height;
@@ -118,6 +127,7 @@ async function loadFile(file) {
       bmp.close();
     }
     state.file = file;
+    state.jpeg = jpeg;
     state.size = file.size;
 
     els.fileName.textContent = file.name || 'foto';
@@ -130,9 +140,10 @@ async function loadFile(file) {
     setNotice('');
   } catch {
     state.file = null;
+    state.jpeg = null;
     els.filePanel.hidden = true;
     els.exportPanel.hidden = true;
-    setNotice('Tidak bisa membaca foto ini. Pastikan filenya JPG, PNG, atau WebP yang tidak rusak.', 'error');
+    setNotice('Tidak bisa membaca foto ini. Pastikan filenya JPG, PNG, WebP, atau HEIC yang tidak rusak.', 'error');
   } finally {
     state.loading = false;
     syncDropzone();
@@ -152,8 +163,9 @@ async function handleShrink() {
   const sourceName = state.file.name || 'foto';
   const editedName = els.filename.value;
   const originalSize = state.size;
+  const converted = state.jpeg;
 
-  if (originalSize <= limit) {
+  if (!converted && originalSize <= limit) {
     const filename = fotoFilename(editedName, sourceName, fotoExtension(state.file));
     downloadBlob(state.file, filename);
     els.progress.hidden = false;
@@ -163,6 +175,15 @@ async function handleShrink() {
   }
 
   const filename = fotoFilename(editedName, sourceName, '.jpg');
+  // HEIC yang hasil ubahannya sudah muat target diunduh langsung tanpa dikompres ulang.
+  if (converted && converted.size <= limit) {
+    downloadBlob(converted, filename);
+    els.progress.hidden = false;
+    els.progress.textContent = `Foto siap diunduh: ${filename} (${formatSize(originalSize)} → ${formatSize(converted.size)}, HEIC ke JPEG, ${state.width} × ${state.height} px).`;
+    setNotice('');
+    return;
+  }
+
   setBusy(true);
   els.progress.hidden = false;
   els.progress.textContent = 'Mengecilkan foto…';
@@ -187,14 +208,14 @@ async function handleShrink() {
   };
   try {
     // Rotasi EXIF diterapkan saat decode, lalu metadata hilang karena digambar ulang ke canvas.
-    bitmap = await decodeImage(state.file);
+    bitmap = await decodeImage(converted ?? state.file);
     const result = await shrinkToTarget({ width: bitmap.width, height: bitmap.height, target: limit, encode, minSide: MIN_SIDE });
     if (!result.fits) {
       els.progress.textContent = `Belum bisa mencapai target ${targetLabel}. Hasil terkecil ${formatSize(result.size)} pada ${result.width} × ${result.height} px. Coba target lebih besar.`;
       return;
     }
     downloadBlob(result.blob, filename);
-    els.progress.textContent = `Foto siap diunduh: ${filename} (${formatSize(originalSize)} → ${formatSize(result.size)}, ${result.width} × ${result.height} px).`;
+    els.progress.textContent = `Foto siap diunduh: ${filename} (${formatSize(originalSize)} → ${formatSize(result.size)}${converted ? ', HEIC ke JPEG' : ''}, ${result.width} × ${result.height} px).`;
   } catch (err) {
     console.error(err);
     els.progress.hidden = true;

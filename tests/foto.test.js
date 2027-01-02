@@ -36,6 +36,9 @@ describe('nama file foto', () => {
   it('menambah -kecil ke nama sumber dan membuang akhiran gambar', () => {
     expect(defaultFotoBase('KTP.jpg')).toBe('KTP-kecil');
     expect(defaultFotoBase('foto.PNG')).toBe('foto-kecil');
+    expect(defaultFotoBase('IMG_0042.HEIC')).toBe('IMG_0042-kecil');
+    expect(defaultFotoBase('foto.heif')).toBe('foto-kecil');
+    expect(fotoFilename('IMG_0042', 'IMG_0042.HEIC', '.jpg')).toBe('IMG_0042.jpg');
     expect(fotoFilename('ktp-kecil', 'KTP.jpg')).toBe('ktp-kecil.jpg');
     expect(fotoFilename('foto.png', 'foto.png', '.jpg')).toBe('foto.jpg');
     expect(fotoFilename('kartu', 'KTP.jpg', '.png')).toBe('kartu.png');
