@@ -472,15 +472,17 @@ window.addEventListener('beforeunload', (e) => {
   e.returnValue = '';
 });
 
-// --- Tab alat: #scan / #kompres / #word ---
+// --- Tab alat: #scan / #kompres / #word / #foto ---
 const TOOLS = {
   scan: { view: $('tool-scan'), title: 'Scan ke PDF, lokal di browsermu' },
   kompres: { view: $('tool-kompres'), title: 'Kompres PDF, lokal di browsermu' },
   word: { view: $('tool-word'), title: 'PDF ke Word, lokal di browsermu' },
+  foto: { view: $('tool-foto'), title: 'Kecilkan Foto, lokal di browsermu' },
 };
 const LOADERS = {
   kompres: async () => (await import('./compress-ui.js')).initCompress(),
   word: async () => (await import('./word-ui.js')).initWord(),
+  foto: async () => (await import('./foto-ui.js')).initFoto(),
 };
 const loaded = {};
 const tabs = [...document.querySelectorAll('[data-tool-tab]')];

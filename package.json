@@ -2,7 +2,7 @@
   "name": "scan-ke-pdf",
   "private": true,
   "version": "1.0.0",
-  "description": "Gabung foto surat atau dokumen jadi satu PDF, sepenuhnya di browser.",
+  "description": "Empat alat lokal di browser: Scan ke PDF, Kompres PDF, PDF ke Word, dan Kecilkan Foto.",
   "type": "module",
   "engines": {
     "node": "22.x"

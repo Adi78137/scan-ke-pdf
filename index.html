@@ -7,7 +7,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self' ws://localhost:* ws://127.0.0.1:*; object-src 'none'; base-uri 'none'"
     />
-    <meta name="description" content="Alat PDF lokal di browser: gabung foto jadi PDF, perkecil ukuran PDF, dan ubah PDF berteks jadi Word yang bisa diedit." />
+    <meta name="description" content="Alat PDF lokal di browser: gabung foto jadi PDF, perkecil ukuran PDF, kecilkan ukuran foto, dan ubah PDF berteks jadi Word yang bisa diedit." />
     <link rel="icon" href="data:," />
     <title>Scan ke PDF, lokal di browsermu</title>
   </head>
@@ -26,6 +26,7 @@
           <a class="tool-tab is-active" href="#scan" data-tool-tab="scan" aria-current="page">Scan ke PDF</a>
           <a class="tool-tab" href="#kompres" data-tool-tab="kompres">Kompres PDF</a>
           <a class="tool-tab" href="#word" data-tool-tab="word">PDF ke Word</a>
+          <a class="tool-tab" href="#foto" data-tool-tab="foto">Kecilkan Foto</a>
         </nav>
       </div>
     </header>
@@ -312,6 +313,100 @@
           </div>
           <p id="word-progress" class="progress" role="status" aria-live="polite" hidden></p>
           <p class="hint">PDF hasil scan belum bisa diubah karena belum ada OCR. Halaman yang hanya berisi gambar akan dilewati.</p>
+        </section>
+      </main>
+    </div>
+
+    <div id="tool-foto" class="tool-view" data-tool="foto" hidden>
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Alat lokal · tanpa upload</p>
+          <h1>Foto 3 MB jadi di bawah 600 KB.</h1>
+          <p class="lede">
+            Tentukan batas ukuran, lalu foto dikecilkan bertahap sampai muat. Pas untuk KTP, berkas pendaftaran, atau formulir yang membatasi ukuran unggahan. Semua diproses di browser ini, fotomu tidak ke mana-mana.
+          </p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 320 280" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+            <g transform="rotate(-7 160 140)">
+              <rect x="86" y="32" width="146" height="196" rx="4" />
+              <circle cx="136" cy="82" r="9" />
+              <path d="M104 172l28-36 22 26 18-22 26 32" />
+              <path d="M104 198h108" />
+            </g>
+            <g transform="rotate(4 176 140)">
+              <rect class="sheet-front" x="106" y="42" width="146" height="196" rx="4" />
+              <circle class="art-dot" cx="140" cy="86" r="7" stroke="none" />
+              <path d="M124 160l28-36 22 26 18-22 34 32" />
+              <g transform="translate(196 204)">
+                <circle cx="20" cy="0" r="20" />
+                <text class="art-label is-small" x="20" y="4" text-anchor="middle">JPG</text>
+              </g>
+            </g>
+            <path class="art-rule" d="M28 252h64" />
+          </svg>
+        </div>
+      </header>
+
+      <main>
+        <div id="foto-dropzone" class="dropzone" role="button" tabindex="0" aria-label="Pilih foto untuk dikecilkan">
+          <span class="dropzone-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <circle cx="9" cy="10" r="2" />
+              <path d="m4 18 5-5 4 4 3-3 4 4" />
+            </svg>
+          </span>
+          <span class="dropzone-text">
+            <strong class="copy-pointer">Tarik foto ke sini atau pilih file</strong>
+            <strong class="copy-touch">Ketuk untuk pilih foto</strong>
+            <small>Satu foto JPG, PNG, atau WebP · hasilnya JPEG</small>
+          </span>
+        </div>
+        <input id="foto-file-input" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" tabindex="-1" />
+        <p id="foto-notice" class="notice" role="status" aria-live="polite" hidden></p>
+
+        <section id="foto-file" class="workspace" hidden aria-label="File terpilih">
+          <div class="file-card">
+            <span class="file-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <circle cx="9" cy="10" r="2" />
+                <path d="m4 18 5-5 4 4 3-3 4 4" />
+              </svg>
+            </span>
+            <div class="file-card-meta">
+              <p id="foto-file-name" class="file-card-name"></p>
+              <p id="foto-file-info" class="file-card-info"></p>
+            </div>
+            <button id="foto-change" class="btn-ghost" type="button">Ganti foto</button>
+          </div>
+        </section>
+
+        <section id="foto-export" class="export" hidden aria-labelledby="foto-export-title">
+          <div class="export-head">
+            <h2 id="foto-export-title">Atur hasilnya</h2>
+            <p>Resolusi dan kualitas disesuaikan otomatis supaya ukuran file tidak melewati target. Foto yang sudah di bawah target diunduh apa adanya.</p>
+          </div>
+          <div class="export-controls is-simple">
+            <label class="field">
+              <span class="field-label">Nama file</span>
+              <span class="filename-wrap">
+                <input id="foto-filename" type="text" spellcheck="false" autocomplete="off" maxlength="120" placeholder="foto-kecil" />
+                <span id="foto-suffix" class="suffix">.jpg</span>
+              </span>
+            </label>
+            <label class="field">
+              <span class="field-label">Target ukuran</span>
+              <span class="filename-wrap">
+                <input id="foto-target" type="number" inputmode="numeric" min="10" max="51200" step="1" value="600" />
+                <span class="suffix">KB</span>
+              </span>
+            </label>
+            <button id="foto-btn" class="btn-primary" type="button">Kecilkan Foto</button>
+          </div>
+          <p id="foto-progress" class="progress" role="status" aria-live="polite" hidden></p>
+          <p class="hint">1 KB dihitung 1.000 byte supaya aman di batas unggah mana pun. Metadata seperti lokasi dan kamera dibuang saat foto dikompres. Target 10–51.200 KB.</p>
         </section>
       </main>
     </div>

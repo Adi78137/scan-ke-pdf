@@ -1,6 +1,6 @@
 # Alat PDF
 
-Tiga alat lokal di browser: gabung beberapa foto surat atau dokumen jadi satu PDF (**Scan ke PDF**), perkecil foto di dalam PDF tanpa mengubah teksnya (**Kompres PDF**), dan ubah teks PDF jadi dokumen Word yang bisa diedit (**PDF ke Word**). Tidak ada foto atau PDF yang dikirim ke internet.
+Empat alat lokal di browser: gabung beberapa foto surat atau dokumen jadi satu PDF (**Scan ke PDF**), perkecil foto di dalam PDF tanpa mengubah teksnya (**Kompres PDF**), ubah teks PDF jadi dokumen Word yang bisa diedit (**PDF ke Word**), dan kecilkan ukuran file foto ke batas tertentu (**Kecilkan Foto**). Tidak ada foto atau PDF yang dikirim ke internet.
 
 ## Menjalankan
 
@@ -33,6 +33,15 @@ Yang dikompres hanya gambar di dalam PDF: teks, huruf, link, dan ukuran/orientas
 
 Teks diambil dari PDF di browser lalu disusun ulang menjadi paragraf dan judul: baris yang berdekatan digabung jadi satu paragraf, baris yang lebih besar dari teks utama jadi Heading 1 atau Heading 2, tebal/miring/ukuran huruf dipertahankan sedapat mungkin, dan antar halaman PDF diberi page break. Tabel, kolom, gambar, link, header/footer berulang, daftar bernomor, dan ukuran halaman tidak ikut terbawa. PDF hasil scan atau foto tanpa teks tidak bisa diubah karena belum ada OCR; halaman tanpa teks di PDF campuran dilewati dan diberitahukan. PDF terkunci password, rusak, atau bukan PDF ditolak dengan pesan.
 
+## Kecilkan Foto
+
+1. Pindah ke tab **Kecilkan Foto** di header.
+2. Tarik satu foto JPG, PNG, atau WebP ke kotak unggah atau klik untuk memilihnya. Kartu file menampilkan dimensi dan ukuran aslinya.
+3. Tulis nama file (bawaan `<nama-asli>-kecil`) dan isi **Target ukuran** dalam KB (bawaan 600 KB, rentang 10–51.200 KB). Akhiran mengikuti hasil: `.jpg` untuk foto yang dikompres, format asli untuk foto yang sudah di bawah target.
+4. Tekan **Kecilkan Foto**. Kalau hasilnya muat, file langsung diunduh dan panel menampilkan ukuran asli → hasil beserta dimensi barunya.
+
+Cara kerjanya: foto dibaca dengan menghormati rotasi EXIF, lalu dicoba sebagai JPEG kualitas 0,82 pada resolusi penuh. Kalau belum muat, dimensi diperkecil proporsional (sisi terpanjang minimal 160 px) sampai muat; setelah muat, kualitas dicoba dinaikkan ke 0,88 lalu 0,93 bila masih di bawah target. Kalau di resolusi minimum masih belum muat, kualitas diturunkan bertahap sampai 0,20. Foto yang sudah di bawah target diunduh apa adanya tanpa diubah (akhiran nama file ikut format aslinya, misalnya `.png`). PNG transparan diberi latar putih saat diubah jadi JPEG.
+
 ## Yang perlu diketahui
 
 - Ukuran halaman bisa **Ikuti foto** (halaman seukuran fotonya, 1 px = 1 pt) atau **A4** (foto dimuat utuh dan ditengahkan; orientasi A4 mengikuti foto). Margin 12 mm di tiap sisi bisa dipilih untuk keduanya.
@@ -48,6 +57,8 @@ Teks diambil dari PDF di browser lalu disusun ulang menjadi paragraf dan judul: 
 - PDF yang isinya teks semua tidak bisa dikecilkan tanpa mengubah teks menjadi gambar, jadi aplikasi menjelaskan itu dan tidak mengunduh file. PDF yang sudah kecil atau gambarnya tidak bisa dihemat juga tidak diunduh bila hasilnya tidak lebih kecil.
 - PDF terkunci password, rusak, atau bukan PDF ditolak dengan pesan. PDF bertanda tangan digital akan kehilangan tanda tangannya bila isinya diubah (file asli tidak pernah disentuh).
 - **PDF ke Word** memakai `pdf.js` yang dibundel lokal dan baru dimuat saat tab **PDF ke Word** dibuka. PDF dengan font CJK atau encoding langka yang butuh paket CMap tambahan bisa kehilangan sebagian teks; font Latin dan font dengan peta ToUnicode berjalan normal.
+- **Kecilkan Foto** menghitung 1 KB = 1.000 byte, jadi hasil dengan target 600 KB selalu di bawah 600.000 byte (aman untuk situs yang memakai 1 KB = 1.000 maupun 1.024 byte). Foto yang dikompres selalu ditulis ulang sebagai JPEG: rotasi EXIF diterapkan ke piksel dan metadata seperti lokasi, kamera, serta tanggal dihapus. Foto yang sudah di bawah target diunduh apa adanya lengkap dengan metadatanya.
+- **Kecilkan Foto** memproses satu foto per kali; untuk beberapa foto, ulangi dengan foto berikutnya. Target sangat kecil (misalnya 10 KB) bisa menurunkan resolusi sampai 160 px pada sisi terpanjang dan kualitas 0,20. Kalau target tetap tidak tercapai, aplikasi menampilkan hasil terkecil dan tidak mengunduh file. Format yang tidak bisa dibaca browser (misalnya HEIC atau file rusak) ditolak dengan pesan.
 - Pindah tab di header tidak menghapus halaman atau file yang sudah dimuat di tab lain.
 
 ## Perintah

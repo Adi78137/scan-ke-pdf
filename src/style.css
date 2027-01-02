@@ -1249,7 +1249,7 @@ main {
   }
 }
 
-/* Tiga tab harus muat satu baris di ponsel sempit. */
+/* Ponsel sempit: tab sedikit lebih kecil. */
 @media (max-width: 360px) {
   .site-head-inner {
     column-gap: 8px;
@@ -1267,6 +1267,53 @@ main {
   .tool-tab::after {
     left: 5px;
     right: 5px;
+  }
+}
+
+/* Empat tab: di layar sempit nav turun ke baris sendiri dalam 2 x 2 supaya semua muat. */
+@media (max-width: 520px) {
+  .site-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 0;
+  }
+
+  .tool-tab {
+    justify-content: center;
+    padding: 4px 6px;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .tool-tab::after {
+    left: 25%;
+    right: 25%;
+  }
+}
+
+/* Layar agak lebar: empat tab tetap satu baris sendiri, dibagi rata. */
+@media (min-width: 521px) and (max-width: 600px) {
+  .site-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    gap: 0;
+  }
+
+  .tool-tab {
+    justify-content: center;
+    padding: 4px;
+    font-size: 0.84rem;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .tool-tab::after {
+    left: 22%;
+    right: 22%;
   }
 }
 
@@ -1312,6 +1359,10 @@ main {
   .export-controls > .field:first-child,
   .export-controls > .btn-primary {
     grid-column: 1 / -1;
+  }
+
+  .export-controls.is-simple > .field:first-child {
+    grid-column: auto;
   }
 }
 
